@@ -37,11 +37,14 @@ OptiCrowd turns audience phone screens into pixels for a coordinated light show.
 </div>
 
 ---
+
+> **Try a small show.** Grab the attendee and organiser Android apps from [Releases](https://github.com/devhemanthac-commits/opticrowd/releases/latest), then follow the [show quickstart](./docs/SHOW-QUICKSTART.md). Tested it on your devices? [Share what happened](https://github.com/devhemanthac-commits/opticrowd/issues), especially if the screens drifted out of sync. Star the repo if you want to follow the next build.
+
 ## 💡 The Idea & Product Overview
 
-Concerts, stadium openers, sports halftime shows, and large festivals spend **$100,000+ per event** on single-use RF/IR LED wristbands that drive heavy plastic and battery waste. Conventional smartphone light apps break down in real venues because GPS fails indoors and drifts **5–10 meters** outdoors, while streaming live video frames saturates cellular and Wi-Fi capacity.
+Most people at a concert already carry a screen. OptiCrowd explores how those screens can play a coordinated light show without handing out dedicated LED wristbands. The project includes Android apps, a browser-based controller and scanner, and a local venue mode.
 
-**OptiCrowd** transforms every smartphone screen in a crowd into a calibrated spatial pixel — with zero external hardware:
+The [Team ACE demo](https://youtu.be/4yxk3jGGZOI?si=kNQrZxbj7gtnau8p) shows the organiser and attendee flow, a real phone changing colour, and simulated crowd patterns. The simulation is not a measurement of stadium-scale performance.
 
 - **Ultra-Compact Deterministic Manifests (`< 2 KB`):** Show cues dispatch compact timeline manifests once (`effect`, `palette`, `startAtMs`, `authorityEpoch`, `durationMs`). Every connected phone evaluates its exact 60 fps RGB color locally from synchronized time and spatial position.
 - **Optical `DICT_4X4_50` Spatial Mapping:** Connected attendee displays render unique high-contrast ArUco markers. An organizer camera scanner sweeps the venue once, computes 4-anchor projective homography into normalized `[0..1]²` stage space, and locks a versioned `mapVersion`.
