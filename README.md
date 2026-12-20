@@ -6,7 +6,7 @@
 
 OptiCrowd turns audience phone screens into pixels for a coordinated light show. Organisers set the cue; attendee devices render their colours locally.
 
-[Watch the Team ACE demo](https://youtu.be/4yxk3jGGZOI?si=kNQrZxbj7gtnau8p) · [Architecture](./docs/OPTICROWD_MAIN.md) · [Show quickstart](./docs/SHOW-QUICKSTART.md)
+[**Project website**](https://devhemanthac-commits.github.io/opticrowd/) · [Watch the Team ACE demo](https://youtu.be/4yxk3jGGZOI?si=kNQrZxbj7gtnau8p) · [Architecture](./docs/OPTICROWD_MAIN.md) · [Show quickstart](./docs/SHOW-QUICKSTART.md)
 
 [![PR checks](https://github.com/devhemanthac-commits/opticrowd/actions/workflows/quality.yml/badge.svg?branch=main&event=push)](https://github.com/devhemanthac-commits/opticrowd/actions/workflows/quality.yml?query=branch%3Amain)
 
