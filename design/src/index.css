@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   OPTICROWD — "SUNSET CORAL & AMBER" DESIGN SYSTEM
+   Warm, electric live-festival energy crafted for BOTH broad daylight
+   (warm ivory + espresso-charcoal + coral-vermilion) and dark night
+   (velvety plum-charcoal + glowing coral & molten amber).
+   ===================================================================== */
+
+:root {
+  /* Typography: Space Grotesk for bold festival character, Inter for crisp UI copy */
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing & Shape — Bento editorial */
+  --gutter: 16px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Layout */
+  --nav-height: 76px;
+  --topbar-height: 62px;
+
+  /* ── DAYLIGHT MODE — Warm Ivory & Coral-Vermilion ─────────────── */
+  --bg: #FAF6F2;               /* soft sunlit warm ivory — low glare outdoors */
+  --bg-subtle: #F2EBE4;
+  --surface: #FFFFFF;          /* crisp clean white cards */
+  --surface-elevated: #FFFFFF;
+  --surface-muted: #F3ECE6;
+  --surface-hero: #1A1014;
+  --border: #E8DDD4;           /* warm hairline border */
+  --border-strong: #CEBEB2;
+
+  --text: #1D1412;             /* deep warm espresso-charcoal */
+  --text-secondary: #53443F;   /* high-contrast sunlit umber-slate */
+  --text-muted: #695751;
+  --text-inverse: #FFFFFF;
+
+  --primary: #D93B25;          /* bold Sunset Coral-Vermilion */
+  --primary-hover: #BA2F1B;
+  --primary-soft: #FCEAE6;
+  --primary-ink: #A82816;
+  --primary-glow: rgba(224, 67, 45, 0.30);
+
+  --accent: #C77E06;           /* warm Amber Gold */
+  --accent-soft: #FEF2DB;
+  --accent-ink: #845100;
+
+  --cta-bg: #1D1412;           /* signature espresso-black primary CTA in daylight */
+  --cta-bg-hover: #332420;
+  --cta-text: #FFFFFF;
+
+  --success: #147D61;
+  --success-soft: #E3F5EE;
+  --success-ink: #0C5C47;
+
+  --caution: #B46304;
+  --caution-soft: #FEF3DF;
+  --caution-ink: #7F4400;
+
+  --error: #BE253D;
+  --error-soft: #FDEBEF;
+  --error-ink: #8F182B;
+
+  --info-soft: #F5ECE6;
+  --info-ink: #5A3A28;
+
+  --focus-ring: #D93B25;
+  --shadow-card: none;
+  --shadow-elevated: 0 12px 32px rgba(29, 20, 18, 0.14);
+  --nav-bg: rgba(255, 252, 249, 0.88);
+  --topbar-bg: rgba(250, 246, 242, 0.86);
+  --backdrop: rgba(16, 11, 17, 0.56);
+
+  /* Brand signature sunset gradient */
+  --brand-gradient: linear-gradient(135deg, #E0432D 0%, #F07A28 58%, #E8B11C 100%);
+  --aurora-orb: linear-gradient(135deg, #E0432D 0%, #F07A28 55%, #F0B429 100%);
+
+  color-scheme: light;
+}
+
+/* ── NIGHT MODE — Plum-Charcoal & Glowing Coral-Amber ───────────── */
+[data-theme='night'] {
+  --bg: #100B11;               /* rich velvety plum-black (warm dark, zero harsh blue) */
+  --bg-subtle: #160F18;
+  --surface: #1B131D;          /* warm elevated plum-charcoal cards */
+  --surface-elevated: #231926;
+  --surface-muted: #261C29;
+  --surface-hero: #140D16;
+  --border: rgba(255, 236, 224, 0.11);
+  --border-strong: rgba(255, 236, 224, 0.20);
+
+  --text: #FCF6F2;             /* soft warm alabaster white */
+  --text-secondary: #C8BAC0;   /* readable warm mauve-slate */
+  --text-muted: #A6959C;
+  --text-inverse: #100B11;
+
+  --primary: #FF6B52;          /* luminous Sunset Coral */
+  --primary-hover: #FF826D;
+  --primary-soft: rgba(255, 107, 82, 0.18);
+  --primary-ink: #FFB2A3;
+  --primary-glow: rgba(255, 107, 82, 0.42);
+
+  --accent: #FBBF49;           /* glowing Molten Amber */
+  --accent-soft: rgba(251, 191, 73, 0.16);
+  --accent-ink: #FFD985;
+
+  --cta-bg: #FCF6F2;           /* stark luminous warm-white CTA at night */
+  --cta-bg-hover: #FFFFFF;
+  --cta-text: #100B11;
+
+  --success: #3CDCA8;
+  --success-soft: rgba(60, 220, 168, 0.14);
+  --success-ink: #7EF0CA;
+
+  --caution: #FBBF49;
+  --caution-soft: rgba(251, 191, 73, 0.15);
+  --caution-ink: #FDD887;
+
+  --error: #FF6A7D;
+  --error-soft: rgba(255, 106, 125, 0.16);
+  --error-ink: #FFA6B2;
+
+  --info-soft: rgba(255, 158, 122, 0.14);
+  --info-ink: #FFC4AC;
+
+  --focus-ring: #FF826D;
+  --shadow-card: none;
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.72);
+  --nav-bg: rgba(22, 15, 24, 0.88);
+  --topbar-bg: rgba(16, 11, 17, 0.84);
+  --backdrop: rgba(4, 2, 6, 0.78);
+
+  --brand-gradient: linear-gradient(135deg, #FF5A3D 0%, #FF8A3D 55%, #FBBF49 100%);
+  --aurora-orb: linear-gradient(135deg, #FF5238 0%, #FF8A3D 54%, #FBBF49 100%);
+
+  color-scheme: dark;
+}
+
+/* OLED Ultra Low-Power Night Dimming */
+[data-low-power='true'][data-theme='night'] {
+  --bg: #070408;
+  --surface: #100A12;
+  --surface-elevated: #160E18;
+  --border: rgba(255, 236, 224, 0.08);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Respect both OS reduced motion AND in-app setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Subtle warm sunset ambient wash */
+.oc-app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--primary) 11%, transparent) 0%, transparent 44%),
+    radial-gradient(circle at 90% 8%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 40%);
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fluid inner content containers for phone, tablet & laptop */
+.oc-container {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+}
+
+.oc-container-narrow {
+  width: 100%;
+  max-width: 740px;
+  margin-inline: auto;
+}
+
+.oc-container-form {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 36px;
+  }
+}
+
+/* Clean scrollbars */
+.oc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.oc-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.oc-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Text scaling classes */
+[data-text-scale='large'] {
+  font-size: 112%;
+}
+[data-text-scale='xl'] {
+  font-size: 122%;
+}
+
+/* Subtle 160–220ms transitions */
+@keyframes oc-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes oc-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes oc-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.oc-animate-in {
+  animation: oc-fade-in var(--dur-base) var(--ease-out) both;
+}
+
+.oc-sheet-in {
+  animation: oc-sheet-up var(--dur-base) var(--ease-out) both;
+}
+
+.oc-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 25%,
+    var(--border) 50%,
+    var(--surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: oc-shimmer 1.4s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+/* Bento tile utilities — tonal separation, minimal border clutter */
+.oc-bento-tile {
+  background: var(--surface);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+@media (hover: hover) {
+  .oc-bento-tile-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+}
+
+.oc-bento-muted {
+  background: var(--surface-muted);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+}
+
+.oc-bento-tint-coral {
+  background: var(--primary-soft);
+  border-radius: 24px;
+}
+
+.oc-bento-tint-amber {
+  background: var(--accent-soft);
+  border-radius: 24px;
+}
+
+.oc-bento-tint-success {
+  background: var(--success-soft);
+  border-radius: 24px;
+}
+
+.oc-bento-dark {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  border-radius: 24px;
+}
+
+/* Clean typographic utility classes */
+.oc-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --nav-height: 60px;
+    --topbar-height: 52px;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@opticrowd/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OptiCrowd headless core processing unit: spatial mapping, ARCore/ARKit pose gating, deterministic 13-preset renderer, image sampling, NTP sync/state machines, AI draft validation, and mock backend adapter.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "export:vectors": "node scripts/export-golden-vectors.ts",
+    "verify": "npm test && npm run export:vectors",
+    "typecheck": "npx --yes -p typescript@5.9.3 tsc -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

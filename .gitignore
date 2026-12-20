@@ -1,0 +1,39 @@
+# Dependencies & package caches
+node_modules/
+.pnp
+.pnp.js
+package-lock.json.bak
+
+# Web build & bundler outputs
+dist/
+dist-lambda/
+.vite/
+*.tsbuildinfo
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Android / Gradle build outputs & private keystores
+OptiCrowdMobile/.gradle/
+OptiCrowdMobile/.kotlin/
+OptiCrowdMobile/.idea/
+OptiCrowdMobile/build/
+OptiCrowdMobile/app/build/
+OptiCrowdMobile/local.properties
+_reference/
+*.jks
+*.keystore
+keystore.properties
+*.idsig
+*.apk
+*.aab
+*.zip
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
