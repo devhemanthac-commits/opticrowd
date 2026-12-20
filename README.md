@@ -171,7 +171,7 @@ opticrowd/ (main)
 
 ## 🤝 Contributors
 
-Everyone who merges a Pull Request into **`main`**, **`organiser`**, or **`user`** is automatically added below with a clickable **1×1 circular GitHub avatar**:
+
 
 <!-- CONTRIBUTORS:START -->
 <p align="left">
