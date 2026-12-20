@@ -1,0 +1,87 @@
+name: OptiCrowd PR checks
+
+# Validate fork PR merge commits without privileged credentials or release jobs.
+on:
+  pull_request:
+    branches: [organiser]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [organiser]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Shared Core tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.18.0'
+      - name: Run Core unit tests
+        working-directory: Core
+        run: npm test
+  web:
+    name: Controller and scanner web builds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.18.0'
+      - name: Install and build the controller
+        working-directory: controller-web
+        run: npm ci && npm run build
+      - name: Install and build the scanner
+        working-directory: camera-web
+        run: npm ci && npm run build
+  backend:
+    name: AWS backend and local sync tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.18.0'
+      - name: Install, type-check and test the backend
+        working-directory: backend-handoff/backend
+        run: npm ci && npm run typecheck && npm run test:all
+      - name: Run local sync and camera integration tests
+        working-directory: sync-server
+        run: node --test tests/*.test.mjs
+  android:
+    name: Android debug build and unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Ensure Android SDK 36 is installed
+        run: |
+          if [ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" ]; then
+            sdkmanager "platforms;android-36"
+          fi
+      - name: Run Gradle tests and debug builds
+        working-directory: OptiCrowdMobile
+        run: bash ./gradlew --no-daemon :app:testOrganizerDebugUnitTest :app:assembleOrganizerDebug :app:assembleScannerDebug
