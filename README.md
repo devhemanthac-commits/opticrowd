@@ -1,8 +1,11 @@
 <div align="center">
 
-# 📱 OptiCrowd — Attendee Web & Android User App (`user` branch)
+# 📱 OptiCrowd — Attendee Web & Android App (`user` branch)
 
-**Participant-side applications: Native Android Kotlin/Compose App, Attendee React Web App, Live Step & ArUco Positioning, and Shared Lighting Core.**
+**Participant applications: Native Android Kotlin/Compose App, Attendee React 19 Web Platform, Live Step & ArUco Spatial Sync — engineered by Team ACE (`EVNFTB`).**
+
+[![Team ACE](https://img.shields.io/badge/Team_ACE-EVNFTB-7C3AED?style=for-the-badge)](#%EF%B8%8F-team-ace-evnftb)
+[![Android Compose](https://img.shields.io/badge/Android-Kotlin_%2B_Jetpack_Compose-10B981?style=for-the-badge&logo=android&logoColor=white)](./OptiCrowdMobile)
 
 <a href="https://github.com/devhemanthac-commits/opticrowd/releases/latest/download/OptiCrowd-User-release.apk">
   <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_User_APK-OptiCrowd_App-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Download User APK" />
@@ -10,8 +13,8 @@
 
 <br /><br />
 
-[**🏠 Project Overview (`main`)**](https://github.com/devhemanthac-commits/opticrowd/tree/main) &nbsp;·&nbsp;
-[**🎛️ Organiser & Backend Code (`organiser`)**](https://github.com/devhemanthac-commits/opticrowd/tree/organiser) &nbsp;·&nbsp;
+[**🏠 Product Overview (`main`)**](https://github.com/devhemanthac-commits/opticrowd/tree/main) &nbsp;·&nbsp;
+[**🎛️ Organiser & Cloud (`organiser`)**](https://github.com/devhemanthac-commits/opticrowd/tree/organiser) &nbsp;·&nbsp;
 [**⬇️ Latest Releases**](https://github.com/devhemanthac-commits/opticrowd/releases/latest)
 
 </div>
@@ -25,77 +28,68 @@ opticrowd/ (user)
 ├── design/                         # Attendee Web App (React 19 + Vite + Tailwind v4)
 │   ├── src/
 │   │   ├── screens/
-│   │   │   ├── AuthFlow.tsx                # Real Cognito Sign In, Sign Up, Email Code Verify & Forgot Password
-│   │   │   ├── LiveAttendeeView.tsx        # Live 4-slot join, /me sync, step tracking, ArUco beacon & show playback
-│   │   │   ├── LightShowScreen.tsx         # Interactive companion Light Show studio & previews
-│   │   │   └── ProfileScreen.tsx           # Cognito user profile, display name edit & sign out
+│   │   │   ├── AuthFlow.tsx                # Real Cognito Sign In, Sign Up, Email Verification & Password Recovery
+│   │   │   ├── LiveAttendeeView.tsx        # Event Join, /me Sync, Live Step Tracking, ArUco Beacon & Show Canvas
+│   │   │   ├── LightShowScreen.tsx         # Interactive Light Show Studio & Real-Time Effect Previews
+│   │   │   └── ProfileScreen.tsx           # Cognito User Profile, Display Name Customization & Session Control
 │   │   ├── core/
-│   │   │   ├── userAuth.ts                 # Attendee Cognito client instance (localStorage persisted)
-│   │   │   ├── liveSyncClient.ts           # Live event resolve, join, /me, snapshot, /time & /pose API client
-│   │   │   ├── movementTracker.ts          # Browser accelerometer/motion listener for real-time position deltas
-│   │   │   └── bridge.ts                   # Direct adapter binding to Core engine
-│   │   ├── context/AppContext.tsx          # Authenticated session, saved events & app state
-│   │   └── components/ui/                  # Reusable attendee UI components
+│   │   │   ├── userAuth.ts                 # Attendee Cognito Auth Wrapper (localStorage Session Persistence)
+│   │   │   ├── liveSyncClient.ts           # Live Event Resolve, Join, /me, Snapshot, NTP Time & /pose Client
+│   │   │   ├── movementTracker.ts          # On-Device Motion/Inertial Sensor Deltas for Real-Time Tracking
+│   │   │   └── bridge.ts                   # Direct Integration Binding with Core Rendering Engine
+│   │   ├── context/AppContext.tsx          # Authenticated Attendee State & Saved Events
+│   │   └── components/ui/                  # Reusable Attendee UI Components & Primitives
 │   └── package.json
 │
 ├── OptiCrowdMobile/                # Native Android App (Kotlin + Jetpack Compose + Material 3)
-│   ├── app/build.gradle.kts                # attendee flavor -> applicationId com.opticrowd.mobile
+│   ├── app/build.gradle.kts                # attendee Flavor -> applicationId com.opticrowd.mobile
 │   └── app/src/
 │       ├── main/java/com/opticrowd/mobile/
-│       │   ├── MainActivity.kt             # Edge-to-edge Compose host & theme state
-│       │   ├── ui/screens/LiveAwsApp.kt    # Join / Show / Scanner / Settings tabs, ArUco canvas & fullscreen light show
-│       │   ├── ui/components/CognitoAuthPanel.kt # Reusable Cognito Sign In / Sign Up / Verify / Reset UI
-│       │   ├── core/sync/AwsLiveClient.kt  # Cognito auth + AWS HTTP API client (/me, join, /pose, clock sync)
-│       │   ├── core/sync/VenueConnection.kt # Offline Local Wi-Fi Venue QR TLS trust & HTTP client
+│       │   ├── MainActivity.kt             # Edge-to-Edge Compose Host & Theme Switching
+│       │   ├── ui/screens/LiveAwsApp.kt    # Join / Show / Scanner / Settings Tabs, ArUco Grid & Show Canvas
+│       │   ├── ui/components/CognitoAuthPanel.kt # Sign In / Sign Up / Verify / Forgot Password UI
+│       │   ├── core/sync/AwsLiveClient.kt  # Cognito Auth & AWS Event, /me, /pose & Clock Sync Client
+│       │   ├── core/sync/VenueConnection.kt # Offline Local Wi-Fi Venue QR TLS Pairing & Transport
 │       │   ├── core/hardware/
-│       │   │   ├── ImuMotionMonitor.kt     # Accelerometer/step detector updating local zone color & /pose live
-│       │   │   └── ArCoreTracker.kt        # Honest 6DoF ARCore capability & camera permission gate
-│       │   ├── core/renderer/PresetRenderer.kt # 60fps native 13-preset lighting shader engine
-│       │   ├── core/protocol/ClockSync.kt  # Asymmetric RTT-filtered server time offset estimation
-│       │   └── core/spatial/               # DICT_4X4_50 ArUco rendering & coordinate frame guards
-│       └── test/java/com/opticrowd/mobile/ # 34 JUnit tests (Renderer golden vectors, Spatial tracking, Protocol)
+│       │   │   ├── ImuMotionMonitor.kt     # On-Device Accelerometer/Step Tracker Updating Color & /pose Live
+│       │   │   └── ArCoreTracker.kt        # Camera Permission & 6DoF ARCore Capability Detection
+│       │   ├── core/renderer/PresetRenderer.kt # 60 fps Native 13-Preset Lighting Engine
+│       │   ├── core/protocol/ClockSync.kt  # Asymmetric RTT Outlier-Filtered Time Sync
+│       │   └── core/spatial/               # DICT_4X4_50 ArUco Grid & Coordinate Frame Guards
+│       └── test/java/com/opticrowd/mobile/ # Unit Tests (Renderer Golden Vectors, Spatial Tracking, Protocol)
 │
 ├── Core/                           # Shared Headless TypeScript Engine
-│   ├── src/
-│   │   ├── auth/cognitoClient.ts           # Lightweight Cognito Auth client (JWT decode + session refresh)
-│   │   ├── config/awsConfig.ts             # Public AWS endpoints & AttendeeClient ID
-│   │   ├── renderer/presets.ts             # Deterministic 13-preset lighting evaluations
-│   │   ├── protocol/sync.ts                # Clock sync, authority epoch guard & wire codec
-│   │   └── spatial/                        # Handedness transforms, ArUco bitmasks & hysteresis
-│   └── tests/                              # 30 Node unit tests
+│   ├── README.md
+│   └── src/                                # Determinstic Shaders, Clock Sync, Spatial Math & Cognito Auth
 │
-└── assumed-sensor-fixtures.json            # Canonical 4-phone test coordinates for Core tests
+└── assumed-sensor-fixtures.json            # Canonical 4-Phone Coordinate Geometry Test Vectors
 ```
 
 ---
 
-## ⚙️ How the Attendee Systems Work
+## ⚙️ Attendee Architecture & Key Systems
 
-### 1. Real Cognito Attendee Accounts (`AttendeeClient`)
-- Both **`design/`** (`userCognitoAuth`) and **`OptiCrowdMobile/`** (`AwsConfig.ATTENDEE_CLIENT_ID = 1t57ovim6vcc3rlnpmob588q16`) connect directly to Amazon Cognito (`ap-southeast-2`).
-- Attendees can:
-  - **Create an account** (`Sign Up`) with display name, email, and strong password
-  - **Verify email** with a real 6-digit Cognito verification code (auto-assigned to the `participant` group)
-  - **Sign in**, stay signed in via token refresh, **edit Display Name** (`PUT /me`), and **view/rejoin Saved Events** (`GET /me`)
-  - **Reset forgotten passwords** via email recovery code
-- **Quick Guest Join Remains Supported:** Scanning an organizer's QR code or entering an event join code without an account works seamlessly for walk-in stadium/concert guests (and Venue Wi-Fi offline shows).
+### 1. Real Amazon Cognito Attendee Accounts (`AttendeeClient`)
+- Powered directly by Amazon Cognito (`ap-southeast-2`, client `1t57ovim6vcc3rlnpmob588q16`) across both **`design/`** and **`OptiCrowdMobile/`**.
+- **Account Capabilities:** Sign Up with verified email + Display Name + 6-digit email verification code (`participant` group), persistent Sign In + token auto-refresh, Display Name updates (`PUT /me`), Password Reset recovery, and **1-tap Saved Events Rejoin** (`GET /me`).
+- **Walk-In Guest Entry:** Event QR scan and join-code entry work effortlessly both for walk-in guests and offline **Local Venue Wi-Fi TLS** shows.
 
-### 2. Zero-GPS Optical + Step Positioning
-1. **Event Join (`JOIN` tab / Live Web View):** Scans an event QR (AWS or LAN TLS) or joins by short event code. Claims a slot (`TL`, `TR`, `BL`, `BR`) with unique `DICT_4X4_50` marker ID.
-2. **ArUco Registration Beacon (`SHOW` tab):** Displays a crisp black-and-white 6×6 `DICT_4X4_50` grid and keeps the screen awake (`FLAG_KEEP_SCREEN_ON`) until optically scanned by the organizer.
-3. **Real-Time Movement & Color Adaptation:** Once joined, `ImuMotionMonitor` (Android) / `movementTracker` (Web) tracks physical steps using on-device inertial sensors. Every step updates `(u, v)`, refreshes the local zone color preview instantaneously, and posts throttled monotonic updates to `POST /events/{id}/pose` so the organizer's live mini-map mirrors the attendee's movement and color continuously.
+### 2. Zero-GPS Optical Registration & Real-Time Step Tracking
+1. **Event Join:** Scan any organizer event QR or type an event code to claim an atomic slot (`TL`, `TR`, `BL`, `BR`) with a unique `DICT_4X4_50` marker ID.
+2. **Optical ArUco Beacon (`SHOW` Tab):** Renders a sharp black-and-white 6×6 ArUco grid while keeping the screen illuminated so organizer optical scanners register spatial coordinates in under a second.
+3. **Live Movement & Color Adaptation:** `ImuMotionMonitor` (Android) / `movementTracker` (Web) detect steps locally, update `(u, v)` stage coordinates, refresh your phone's local zone preview color immediately, and stream `/pose` updates so the organizer mini-map tracks crowd motion in real time.
 
-### 3. Synchronized Rendering & Safety Guarantees
-- **Manifest-Driven 60 fps Canvas:** Once prepared and committed, phones evaluate `PresetRenderer.kt` / `Core/src/renderer/presets.ts` using synchronized server time (`ClockSync`).
-- **Always-On Exit & Safety Cutoffs:** Pressing **Exit Show** (`STOP`, lease expiration, or backgrounding the app) immediately clears playback and holds neutral dark slate (`#09132B`). No strobing is permitted; max transition rate is capped at **≤ 2.5 Hz**.
+### 3. Synchronized 60 fps Playback & Hardware Safety
+- **Deterministic Local Rendering:** Evaluates synchronized shaders locally from compact `< 2 KB` manifests via `PresetRenderer.kt` / `Core/src/renderer/presets.ts`.
+- **Fail-Closed Cutoffs:** Always-visible **Exit Show** button, **≤ 2.5 Hz** maximum transition frequency (zero strobes), Reduced Motion mode, and automatic neutral standby (`#09132B`) on `STOP`, app pause, or lease timeout.
 
 ---
 
-## 🛠️ Local Development, Testing & APK Build
+## 🛠️ Local Development, Tests & APK Build
 
 Requires **Node >= 22.18 (Node 24 recommended)** and **Android SDK 36 + JDK 17** for mobile builds.
 
-### Run Attendee Web App (`design/`)
+### Attendee Web App (`design/`)
 
 ```bash
 cd design
@@ -105,29 +99,35 @@ npm run dev -- --port 5174
 npm run build
 ```
 
-> Open `http://localhost:5174` (or jump straight to a live show with `http://localhost:5174/?mode=live&code=YOUR_CODE`).
-
-### Build Attendee Android App (`OptiCrowdMobile/`)
+### Attendee Android App (`OptiCrowdMobile/`)
 
 ```bash
 cd OptiCrowdMobile
-# Point local.properties to your Android SDK (e.g., sdk.dir=C:\\Users\\...\\Android\\Sdk)
+# Configure local.properties: sdk.dir=C:\\Users\\...\\Android\\Sdk
 ./gradlew :app:testAttendeeDebugUnitTest :app:assembleAttendeeDebug :app:assembleAttendeeRelease
 ```
 
-Signed release APK output (`OptiCrowd-User-release.apk`) is published directly on [GitHub Releases](https://github.com/devhemanthac-commits/opticrowd/releases/latest).
-
-### Run Shared Core Engine Tests
+### Shared Core Engine (`Core/`)
 
 ```bash
-cd Core
-npm test
+cd Core && npm test
 ```
+
+---
+
+## 🛡️ Team ACE (`EVNFTB`)
+
+**Team:** **Team ACE** &nbsp;|&nbsp; **Team Code:** **`EVNFTB`**
+
+- **Hemanth Kumar M** (`@jain_billu` · [`@devhemanthac-commits`](https://github.com/devhemanthac-commits)) — Team Leader
+- **Moksh R Jain** (`@thebigguy`)
+- **Prajwal Varma** (`@prajwalvarma`)
+- **Mir Baquri** (`@mirtaheralibaquri`)
 
 ---
 
 ## 🔗 Quick Navigation
 
-- **Want Organizer Console, Camera Scanner & AWS Backend code?** Open the [**`organiser` branch**](https://github.com/devhemanthac-commits/opticrowd/tree/organiser)
-- **Want overall architecture & specs?** Open the [**`main` branch**](https://github.com/devhemanthac-commits/opticrowd/tree/main)
-- **Just want to install on Android?** [**Download `OptiCrowd-User-release.apk`**](https://github.com/devhemanthac-commits/opticrowd/releases/latest/download/OptiCrowd-User-release.apk)
+- **Need Organizer Console, Scanner & AWS Backend code?** Browse the [**`organiser` branch**](https://github.com/devhemanthac-commits/opticrowd/tree/organiser)
+- **Explore overview & technical docs:** Browse the [**`main` branch**](https://github.com/devhemanthac-commits/opticrowd/tree/main)
+- **Install Attendee App directly:** [**Download `OptiCrowd-User-release.apk`**](https://github.com/devhemanthac-commits/opticrowd/releases/latest/download/OptiCrowd-User-release.apk)
