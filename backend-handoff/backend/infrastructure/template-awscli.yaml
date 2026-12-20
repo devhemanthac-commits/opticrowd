@@ -1,0 +1,560 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: OptiCrowd API (opticrowd-dev) ??? preserves all existing resource IDs, URLs, and WebSocket routes
+
+Parameters:
+  AllowedCorsOrigins:
+    Type: CommaDelimitedList
+    Default: 'https://main.placeholder.amplifyapp.com'
+    Description: Approved HTTPS frontend origins for HTTP API CORS (pass your deployed Amplify Hosting URLs on deploy)
+  AlertEmail:
+    Type: String
+    Default: ''
+    Description: Optional email address to subscribe to BudgetAlertsTopic (requires recipient confirmation)
+
+Conditions:
+  HasAlertEmail: !Not [!Equals [!Ref AlertEmail, '']]
+
+Resources:
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      CorsConfiguration:
+        AllowOrigins: !Ref AllowedCorsOrigins
+        AllowMethods: [GET, POST, PUT, PATCH, OPTIONS]
+        AllowHeaders: [Authorization, Content-Type, Cache-Control]
+        MaxAge: 300
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 60
+        ThrottlingRateLimit: 30
+      Auth:
+        Authorizers:
+          CognitoAuthorizer:
+            IdentitySource: '$request.header.Authorization'
+            JwtConfiguration:
+              issuer: !Sub 'https://cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${UserPool}'
+              audience:
+                - !Ref MobileClient
+                - !Ref AttendeeClient
+
+  HttpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../dist-lambda/
+      Handler: http.handler
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      MemorySize: 128
+      Timeout: 5
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref DataTable
+          ALLOWED_CORS_ORIGINS: !Join [',', !Ref AllowedCorsOrigins]
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DataTable
+      Events:
+        Health:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /health, Method: GET }
+        ServerTime:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /time, Method: GET }
+        ResolveEvent:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /events/resolve, Method: POST }
+        JoinEvent:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/join', Method: POST }
+        LeaveEvent:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/leave', Method: POST }
+        Snapshot:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/snapshot', Method: GET }
+        ReadyAck:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/ready', Method: POST }
+        PostPose:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/pose', Method: POST }
+        PairCameraSession:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/camera-sessions/{sessionId}/pair', Method: POST }
+        CloseCameraSession:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/camera-sessions/{sessionId}/close', Method: POST }
+        GetMarkers:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/markers', Method: GET }
+        PostObservations:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/maps/observations', Method: POST }
+        GetDraftMap:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/maps/draft', Method: GET }
+        GetActiveMap:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/maps/active', Method: GET }
+        CreateEvent:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /events
+            Method: POST
+            Auth: { Authorizer: CognitoAuthorizer }
+        UpdateEvent:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/events/{eventId}'
+            Method: PATCH
+            Auth: { Authorizer: CognitoAuthorizer }
+        ControlPrepare:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/events/{eventId}/control/prepare'
+            Method: POST
+            Auth: { Authorizer: CognitoAuthorizer }
+        ControlCommit:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/events/{eventId}/control/commit'
+            Method: POST
+            Auth: { Authorizer: CognitoAuthorizer }
+        ControlRenew:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/events/{eventId}/control/renew'
+            Method: POST
+            Auth: { Authorizer: CognitoAuthorizer }
+        ControlStop:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/events/{eventId}/control/stop'
+            Method: POST
+            Auth: { Authorizer: CognitoAuthorizer }
+        OrganizerSnapshot:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/events/{eventId}/organizer/snapshot'
+            Method: GET
+            Auth: { Authorizer: CognitoAuthorizer }
+        OpenCameraSession:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/events/{eventId}/camera-sessions'
+            Method: POST
+            Auth: { Authorizer: CognitoAuthorizer }
+        ApproveMap:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/events/{eventId}/maps/approve'
+            Method: POST
+            Auth: { Authorizer: CognitoAuthorizer }
+        ListEvents:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /events
+            Method: GET
+            Auth: { Authorizer: CognitoAuthorizer }
+        GetMe:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /me
+            Method: GET
+            Auth: { Authorizer: CognitoAuthorizer }
+        PutMe:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /me
+            Method: PUT
+            Auth: { Authorizer: CognitoAuthorizer }
+        JoinMeEvent:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/me/events/{eventId}/join'
+            Method: POST
+            Auth: { Authorizer: CognitoAuthorizer }
+
+  SocketFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../dist-lambda/
+      Handler: socket.handler
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      MemorySize: 128
+      Timeout: 3
+
+  HttpLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${HttpFunction}'
+      RetentionInDays: 7
+
+  SocketLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${SocketFunction}'
+      RetentionInDays: 7
+
+  SocketApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${AWS::StackName}-socket'
+      ProtocolType: WEBSOCKET
+      RouteSelectionExpression: '$request.body.action'
+
+  SocketIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref SocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationMethod: POST
+      IntegrationUri: !Sub 'arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${SocketFunction.Arn}/invocations'
+
+  ConnectRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref SocketApi
+      RouteKey: '$connect'
+      AuthorizationType: AWS_IAM
+      Target: !Join ['/', ['integrations', !Ref SocketIntegration]]
+
+  DisconnectRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref SocketApi
+      RouteKey: '$disconnect'
+      Target: !Join ['/', ['integrations', !Ref SocketIntegration]]
+
+  PingRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref SocketApi
+      RouteKey: ping
+      Target: !Join ['/', ['integrations', !Ref SocketIntegration]]
+
+  PingResponse:
+    Type: AWS::ApiGatewayV2::RouteResponse
+    Properties:
+      ApiId: !Ref SocketApi
+      RouteId: !Ref PingRoute
+      RouteResponseKey: '$default'
+
+  SocketPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref SocketFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${SocketApi}/*'
+
+  SocketStage:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: [ConnectRoute, DisconnectRoute, PingRoute, PingResponse, SocketPermission]
+    Properties:
+      ApiId: !Ref SocketApi
+      StageName: dev
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
+
+  DataTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: PK, AttributeType: S }
+        - { AttributeName: SK, AttributeType: S }
+      KeySchema:
+        - { AttributeName: PK, KeyType: HASH }
+        - { AttributeName: SK, KeyType: RANGE }
+      TimeToLiveSpecification: { AttributeName: expiresAt, Enabled: true }
+
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      AdminCreateUserConfig: { AllowAdminCreateUserOnly: false }
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - { Name: verified_email, Priority: 1 }
+      LambdaConfig:
+        PostConfirmation: !GetAtt CognitoPostConfirmFunction.Arn
+
+  MobileClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      PreventUserExistenceErrors: ENABLED
+      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+
+  AttendeeClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: opticrowd-attendee-client
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      PreventUserExistenceErrors: ENABLED
+      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+
+  CognitoPostConfirmFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../dist-lambda/
+      Handler: postConfirm.handler
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      MemorySize: 128
+      Timeout: 5
+      Environment:
+        Variables:
+          ORGANIZER_CLIENT_ID: '67gr8tlfq8cf2cc3et1ffkkvsj'
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ['cognito-idp:AdminAddUserToGroup']
+              Resource: !Sub 'arn:${AWS::Partition}:cognito-idp:${AWS::Region}:${AWS::AccountId}:userpool/*'
+
+  CognitoPostConfirmPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref CognitoPostConfirmFunction
+      Principal: cognito-idp.amazonaws.com
+      SourceArn: !GetAtt UserPool.Arn
+
+  OrganizerGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: organizer }
+
+  ParticipantGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: participant }
+
+  AssetsBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      OwnershipControls:
+        Rules: [{ ObjectOwnership: BucketOwnerEnforced }]
+
+  FutureUploadPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Unattached policy for a future authorized upload signer
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: s3:PutObject
+            Resource: !Sub '${AssetsBucket.Arn}/uploads/*'
+
+  BudgetAlertsTopic:
+    Type: AWS::SNS::Topic
+
+  BudgetAlertsTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref BudgetAlertsTopic]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowBudgetsPublish
+            Effect: Allow
+            Principal: { Service: budgets.amazonaws.com }
+            Action: sns:Publish
+            Resource: !Ref BudgetAlertsTopic
+            Condition:
+              StringEquals: { 'aws:SourceAccount': !Ref 'AWS::AccountId' }
+          - Sid: AllowCloudWatchPublish
+            Effect: Allow
+            Principal: { Service: cloudwatch.amazonaws.com }
+            Action: sns:Publish
+            Resource: !Ref BudgetAlertsTopic
+            Condition:
+              StringEquals: { 'aws:SourceAccount': !Ref 'AWS::AccountId' }
+
+  BudgetAlertsEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlertEmail
+    Properties:
+      TopicArn: !Ref BudgetAlertsTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+
+  DevelopmentBudget:
+    Type: AWS::Budgets::Budget
+    DependsOn: BudgetAlertsTopicPolicy
+    Properties:
+      Budget:
+        BudgetName: !Sub '${AWS::StackName}-development-cost'
+        BudgetLimit: { Amount: 10, Unit: USD }
+        BudgetType: COST
+        TimeUnit: MONTHLY
+      NotificationsWithSubscribers:
+        - Notification: { ComparisonOperator: GREATER_THAN, NotificationType: ACTUAL, Threshold: 2, ThresholdType: ABSOLUTE_VALUE }
+          Subscribers: [{ SubscriptionType: SNS, Address: !Ref BudgetAlertsTopic }]
+        - Notification: { ComparisonOperator: GREATER_THAN, NotificationType: ACTUAL, Threshold: 5, ThresholdType: ABSOLUTE_VALUE }
+          Subscribers: [{ SubscriptionType: SNS, Address: !Ref BudgetAlertsTopic }]
+        - Notification: { ComparisonOperator: GREATER_THAN, NotificationType: ACTUAL, Threshold: 10, ThresholdType: ABSOLUTE_VALUE }
+          Subscribers: [{ SubscriptionType: SNS, Address: !Ref BudgetAlertsTopic }]
+
+  HttpClientErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/ApiGateway
+      MetricName: 4xx
+      Dimensions: [{ Name: ApiId, Value: !Ref HttpApi }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref BudgetAlertsTopic]
+
+  HttpServerErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/ApiGateway
+      MetricName: 5xx
+      Dimensions: [{ Name: ApiId, Value: !Ref HttpApi }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref BudgetAlertsTopic]
+
+  SocketClientErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/ApiGateway
+      MetricName: ClientError
+      Dimensions: [{ Name: ApiId, Value: !Ref SocketApi }, { Name: Stage, Value: dev }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref BudgetAlertsTopic]
+
+  HttpErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{ Name: FunctionName, Value: !Ref HttpFunction }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref BudgetAlertsTopic]
+
+  SocketErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{ Name: FunctionName, Value: !Ref SocketFunction }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref BudgetAlertsTopic]
+
+  HttpThrottlesAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/Lambda
+      MetricName: Throttles
+      Dimensions: [{ Name: FunctionName, Value: !Ref HttpFunction }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref BudgetAlertsTopic]
+
+  SocketThrottlesAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/Lambda
+      MetricName: Throttles
+      Dimensions: [{ Name: FunctionName, Value: !Ref SocketFunction }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref BudgetAlertsTopic]
+
+Outputs:
+  DataTableName:
+    Value: !Ref DataTable
+  UserPoolId:
+    Value: !Ref UserPool
+  MobileClientId:
+    Value: !Ref MobileClient
+  AttendeeClientId:
+    Value: !Ref AttendeeClient
+  AssetsBucketName:
+    Value: !Ref AssetsBucket
+  FutureUploadPolicyArn:
+    Value: !Ref FutureUploadPolicy
+  BudgetAlertsTopicArn:
+    Value: !Ref BudgetAlertsTopic
+  HttpApiId:
+    Value: !Ref HttpApi
+  HttpBaseUrl:
+    Value: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  WebSocketApiId:
+    Value: !Ref SocketApi
+  WebSocketUrl:
+    Value: !Sub 'wss://${SocketApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/dev'
+
+

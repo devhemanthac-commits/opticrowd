@@ -1,0 +1,304 @@
+{
+  "_comment": "OptiCrowd Phone-as-Camera to Database sample payloads & DynamoDB records (interim contract before final team data structures).",
+  "cameraPayload_valid4Phones": {
+    "schemaVersion": "1.0",
+    "idempotencyKey": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+    "eventId": "evt_winter_hacks_2027",
+    "zoneId": "ZONE_A",
+    "cameraSessionId": "cam_sess_7f3c91e0",
+    "seq": 4,
+    "capturedAtMs": 1797616800120,
+    "frame": "view-normalized",
+    "captureMode": "SNAPSHOT",
+    "cameraMeta": {
+      "widthPx": 1920,
+      "heightPx": 1080,
+      "facing": "rear",
+      "deviceOrientationDeg": 0
+    },
+    "anchors": [
+      {
+        "anchorId": "ANCHOR_STAGE_LEFT",
+        "u": 0.082,
+        "v": 0.115,
+        "corners": [
+          [0.068, 0.095],
+          [0.096, 0.095],
+          [0.096, 0.135],
+          [0.068, 0.135]
+        ],
+        "confidence": "normal"
+      },
+      {
+        "anchorId": "ANCHOR_STAGE_RIGHT",
+        "u": 0.918,
+        "v": 0.118,
+        "corners": [
+          [0.904, 0.098],
+          [0.932, 0.098],
+          [0.932, 0.138],
+          [0.904, 0.138]
+        ],
+        "confidence": "normal"
+      }
+    ],
+    "detections": [
+      {
+        "markerId": 10,
+        "u": 0.285,
+        "v": 0.340,
+        "corners": [
+          [0.255, 0.300],
+          [0.315, 0.302],
+          [0.314, 0.380],
+          [0.254, 0.378]
+        ],
+        "apparentAreaRatio": 0.0047,
+        "rollDeg": -1.5,
+        "dwellFrames": 5,
+        "trackingState": "normal",
+        "uncertainty": 0.004,
+        "qualityFlags": []
+      },
+      {
+        "markerId": 11,
+        "u": 0.710,
+        "v": 0.348,
+        "corners": [
+          [0.680, 0.308],
+          [0.740, 0.310],
+          [0.739, 0.388],
+          [0.679, 0.386]
+        ],
+        "apparentAreaRatio": 0.0046,
+        "rollDeg": 1.2,
+        "dwellFrames": 5,
+        "trackingState": "normal",
+        "uncertainty": 0.005,
+        "qualityFlags": []
+      },
+      {
+        "markerId": 12,
+        "u": 0.292,
+        "v": 0.725,
+        "corners": [
+          [0.260, 0.682],
+          [0.324, 0.684],
+          [0.322, 0.768],
+          [0.259, 0.766]
+        ],
+        "apparentAreaRatio": 0.0053,
+        "rollDeg": 0.8,
+        "dwellFrames": 5,
+        "trackingState": "normal",
+        "uncertainty": 0.004,
+        "qualityFlags": []
+      },
+      {
+        "markerId": 13,
+        "u": 0.704,
+        "v": 0.718,
+        "corners": [
+          [0.672, 0.676],
+          [0.736, 0.678],
+          [0.735, 0.760],
+          [0.671, 0.758]
+        ],
+        "apparentAreaRatio": 0.0052,
+        "rollDeg": -2.1,
+        "dwellFrames": 4,
+        "trackingState": "normal",
+        "uncertainty": 0.006,
+        "qualityFlags": []
+      }
+    ],
+    "rejectedCount": 0
+  },
+  "cameraPayload_edgeCases": {
+    "schemaVersion": "1.0",
+    "idempotencyKey": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "eventId": "evt_winter_hacks_2027",
+    "zoneId": "ZONE_A",
+    "cameraSessionId": "cam_sess_7f3c91e0",
+    "seq": 5,
+    "capturedAtMs": 1797616815450,
+    "frame": "view-normalized",
+    "captureMode": "CONTINUOUS_SCAN",
+    "cameraMeta": {
+      "widthPx": 1920,
+      "heightPx": 1080,
+      "facing": "rear",
+      "deviceOrientationDeg": 0
+    },
+    "anchors": [],
+    "detections": [
+      {
+        "markerId": 14,
+        "u": 0.512,
+        "v": 0.540,
+        "corners": [
+          [0.492, 0.512],
+          [0.534, 0.518],
+          [0.528, 0.568],
+          [0.488, 0.562]
+        ],
+        "apparentAreaRatio": 0.0021,
+        "rollDeg": 9.4,
+        "dwellFrames": 3,
+        "trackingState": "limited",
+        "uncertainty": 0.024,
+        "qualityFlags": ["LOW_CONTRAST", "OBLIQUE_ANGLE"]
+      }
+    ],
+    "rejectedCount": 2
+  },
+  "dynamodb_records": {
+    "stagingParticipantRecords": [
+      {
+        "PK": "EVENT#evt_winter_hacks_2027#ZONE#ZONE_A",
+        "SK": "PARTICIPANT#p_uuid_01a9f2",
+        "entityType": "ZONE_PARTICIPANT_MAP_DRAFT",
+        "eventId": "evt_winter_hacks_2027",
+        "zoneId": "ZONE_A",
+        "participantId": "p_uuid_01a9f2",
+        "markerId": 10,
+        "mappingSource": "OPTICAL_PHONE_CAMERA",
+        "frame": "view-normalized",
+        "u": 0.285,
+        "v": 0.340,
+        "corners": [
+          [0.255, 0.300],
+          [0.315, 0.302],
+          [0.314, 0.380],
+          [0.254, 0.378]
+        ],
+        "apparentAreaRatio": 0.0047,
+        "uncertainty": 0.004,
+        "trackingState": "normal",
+        "qualityFlags": [],
+        "cameraSessionId": "cam_sess_7f3c91e0",
+        "lastSeq": 4,
+        "observedAtMs": 1797616800120,
+        "updatedAtMs": 1797616800245,
+        "draftMapRevision": 1
+      },
+      {
+        "PK": "EVENT#evt_winter_hacks_2027#ZONE#ZONE_A",
+        "SK": "PARTICIPANT#p_uuid_02b8e4",
+        "entityType": "ZONE_PARTICIPANT_MAP_DRAFT",
+        "eventId": "evt_winter_hacks_2027",
+        "zoneId": "ZONE_A",
+        "participantId": "p_uuid_02b8e4",
+        "markerId": 11,
+        "mappingSource": "OPTICAL_PHONE_CAMERA",
+        "frame": "view-normalized",
+        "u": 0.710,
+        "v": 0.348,
+        "corners": [
+          [0.680, 0.308],
+          [0.740, 0.310],
+          [0.739, 0.388],
+          [0.679, 0.386]
+        ],
+        "apparentAreaRatio": 0.0046,
+        "uncertainty": 0.005,
+        "trackingState": "normal",
+        "qualityFlags": [],
+        "cameraSessionId": "cam_sess_7f3c91e0",
+        "lastSeq": 4,
+        "observedAtMs": 1797616800120,
+        "updatedAtMs": 1797616800245,
+        "draftMapRevision": 1
+      },
+      {
+        "PK": "EVENT#evt_winter_hacks_2027#ZONE#ZONE_A",
+        "SK": "PARTICIPANT#p_uuid_03c7d6",
+        "entityType": "ZONE_PARTICIPANT_MAP_DRAFT",
+        "eventId": "evt_winter_hacks_2027",
+        "zoneId": "ZONE_A",
+        "participantId": "p_uuid_03c7d6",
+        "markerId": 12,
+        "mappingSource": "OPTICAL_PHONE_CAMERA",
+        "frame": "view-normalized",
+        "u": 0.292,
+        "v": 0.725,
+        "corners": [
+          [0.260, 0.682],
+          [0.324, 0.684],
+          [0.322, 0.768],
+          [0.259, 0.766]
+        ],
+        "apparentAreaRatio": 0.0053,
+        "uncertainty": 0.004,
+        "trackingState": "normal",
+        "qualityFlags": [],
+        "cameraSessionId": "cam_sess_7f3c91e0",
+        "lastSeq": 4,
+        "observedAtMs": 1797616800120,
+        "updatedAtMs": 1797616800245,
+        "draftMapRevision": 1
+      },
+      {
+        "PK": "EVENT#evt_winter_hacks_2027#ZONE#ZONE_A",
+        "SK": "PARTICIPANT#p_uuid_04d6c8",
+        "entityType": "ZONE_PARTICIPANT_MAP_DRAFT",
+        "eventId": "evt_winter_hacks_2027",
+        "zoneId": "ZONE_A",
+        "participantId": "p_uuid_04d6c8",
+        "markerId": 13,
+        "mappingSource": "OPTICAL_PHONE_CAMERA",
+        "frame": "view-normalized",
+        "u": 0.704,
+        "v": 0.718,
+        "corners": [
+          [0.672, 0.676],
+          [0.736, 0.678],
+          [0.735, 0.760],
+          [0.671, 0.758]
+        ],
+        "apparentAreaRatio": 0.0052,
+        "uncertainty": 0.006,
+        "trackingState": "normal",
+        "qualityFlags": [],
+        "cameraSessionId": "cam_sess_7f3c91e0",
+        "lastSeq": 4,
+        "observedAtMs": 1797616800120,
+        "updatedAtMs": 1797616800245,
+        "draftMapRevision": 1
+      }
+    ],
+    "cameraSessionCursorRecord": {
+      "PK": "EVENT#evt_winter_hacks_2027#ZONE#ZONE_A",
+      "SK": "CAM_SESSION#cam_sess_7f3c91e0",
+      "entityType": "CAMERA_SCAN_SESSION",
+      "organizerUserId": "cognito_sub_prajwal",
+      "lastSeq": 4,
+      "lastIdempotencyKey": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+      "baselineAnchors": [
+        { "anchorId": "ANCHOR_STAGE_LEFT", "u": 0.082, "v": 0.115 },
+        { "anchorId": "ANCHOR_STAGE_RIGHT", "u": 0.918, "v": 0.118 }
+      ],
+      "lastObservationAtMs": 1797616800120,
+      "expiresAt": 1797703200
+    },
+    "approvedImmutableMapVersion": {
+      "PK": "EVENT#evt_winter_hacks_2027",
+      "SK": "MAP#0001",
+      "entityType": "APPROVED_MAP_VERSION",
+      "eventId": "evt_winter_hacks_2027",
+      "zoneId": "ZONE_A",
+      "mapVersion": 1,
+      "frame": "view-normalized",
+      "status": "APPROVED",
+      "participantCount": 4,
+      "participants": {
+        "p_uuid_01a9f2": { "u": 0.285, "v": 0.340, "mappingSource": "OPTICAL_PHONE_CAMERA", "uncertainty": 0.004 },
+        "p_uuid_02b8e4": { "u": 0.710, "v": 0.348, "mappingSource": "OPTICAL_PHONE_CAMERA", "uncertainty": 0.005 },
+        "p_uuid_03c7d6": { "u": 0.292, "v": 0.725, "mappingSource": "OPTICAL_PHONE_CAMERA", "uncertainty": 0.004 },
+        "p_uuid_04d6c8": { "u": 0.704, "v": 0.718, "mappingSource": "OPTICAL_PHONE_CAMERA", "uncertainty": 0.006 }
+      },
+      "approvedBy": "cognito_sub_prajwal",
+      "approvedAtMs": 1797616830000
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"budgets.amazonaws.com"},"Action":"sns:Publish","Resource":"arn:aws:sns:ap-southeast-2:398901768281:example","Condition":{"StringEquals":{"aws:SourceAccount":"398901768281"}}}]}

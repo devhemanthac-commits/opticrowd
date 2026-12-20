@@ -1,0 +1,10 @@
+{
+  "name": "OptiCrowd Scanner",
+  "short_name": "OC Scanner",
+  "description": "Real-time DICT_4X4_50 ArUco spatial registration camera for OptiCrowd.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09132B",
+  "theme_color": "#09132B",
+  "icons": []
+}

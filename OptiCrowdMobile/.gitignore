@@ -1,0 +1,10 @@
+# Private signing artifacts — never commit
+*.jks
+*.keystore
+keystore.properties
+
+# Local build outputs
+local.properties
+.gradle/
+build/
+app/build/

@@ -1,0 +1,31 @@
+OptiCrowd development infrastructure
+Verified 2026-12-20 (Asia/Calcutta). Stack opticrowd-dev, region ap-southeast-2, status UPDATE_COMPLETE. Change set samcli-deploy1797706551 executed with rollback enabled.
+
+HTTP API: x11ohgyrkd; base URL: https://x11ohgyrkd.execute-api.ap-southeast-2.amazonaws.com
+GET /health is public; response 200 {"status":"healthy"}. This checks HTTP connectivity only. HTTP stage: $default. JWT authorizer: pgck8e, currently unattached to routes.
+WebSocket API: wibyq9zgf3; URL: wss://wibyq9zgf3.execute-api.ap-southeast-2.amazonaws.com/dev
+$connect requires IAM SigV4 and execute-api:Invoke; $disconnect and ping follow an authenticated connection. Send {"action":"ping"}; response {"action":"pong"}. Unsigned handshake is rejected. Test: cd backend; npm ci; node test-socket.cjs (requires existing opticrowd profile and IAM permission). Never embed permanent credentials in clients.
+WebSocket integration: 7tdzoxc; connect route: nehgi9f; disconnect route: e0wm8qi; ping route: 93sut12; ping response: ly180b; stage: dev.
+
+DynamoDB table: opticrowd-dev-DataTable-7PI838HLG8NH. ACTIVE, on-demand, string partition key PK and string sort key SK, TTL enabled on expiresAt. Temporary records must set numeric Unix epoch seconds; TTL deletion is asynchronous. Prajwal must confirm shared schema and access patterns before application integration.
+Cognito user pool: ap-southeast-2_mPltWx5Ji. Public app client: 67gr8tlfq8cf2cc3et1ffkkvsj, no client secret, SRP and refresh token flows. Groups: organizer, participant. Admin-created users only. Issuer: https://cognito-idp.ap-southeast-2.amazonaws.com/ap-southeast-2_mPltWx5Ji.
+Assets bucket: opticrowd-dev-assetsbucket-vah9nzwosdw9. AES256 default encryption, all four public access blocks enabled. Future upload policy ARN: arn:aws:iam::398901768281:policy/opticrowd-dev-FutureUploadPolicy-6M1NOC2IaL8M. It is unattached and allows PutObject under uploads/* only; it is not an upload endpoint.
+
+HTTP Lambda: opticrowd-dev-HttpFunction-RjG6Pj2vvAHl; role: opticrowd-dev-HttpFunctionRole-tBsRO6VwIgoc; permission: opticrowd-dev-HttpFunctionHealthPermission-gK15ZesZyLeW; log group: /aws/lambda/opticrowd-dev-HttpFunction-RjG6Pj2vvAHl.
+Socket Lambda: opticrowd-dev-SocketFunction-Nbv9O2sGOHRc; role: opticrowd-dev-SocketFunctionRole-PHlAqAMpbJpy; permission: opticrowd-dev-SocketPermission-hqnSCyW3T9Wl; log group: /aws/lambda/opticrowd-dev-SocketFunction-Nbv9O2sGOHRc. Log retention specified as seven days.
+
+CloudWatch alarms:
+opticrowd-dev-HttpClientErrorAlarm-4HY7m5gI6pJL
+opticrowd-dev-HttpErrorsAlarm-ClQE2zk8Dten
+opticrowd-dev-HttpServerErrorAlarm-BMwaJ4iLXqsH
+opticrowd-dev-HttpThrottlesAlarm-GOZgIbiB2PAU
+opticrowd-dev-SocketClientErrorAlarm-meqJ2SQGH5JW
+opticrowd-dev-SocketErrorsAlarm-BbCcIxNKb5gh
+opticrowd-dev-SocketThrottlesAlarm-YIU7f4P5yZC2
+All seven were present. SocketClientError was ALARM following the intentionally rejected handshake; other alarms were OK at verification. All have no notification actions; configure destinations. Client-error metrics do not isolate HTTP 429.
+
+Budget: opticrowd-dev-development-cost, monthly account-wide cost, actual thresholds GREATER THAN $2, $5 and $10. SNS topic and topic-policy physical ID: arn:aws:sns:ap-southeast-2:398901768281:opticrowd-dev-BudgetAlertsTopic-tY5SrSv0f5RT. A notification email subscription is pending an address and recipient confirmation. Budgets are delayed estimates and do not cap spend.
+
+Integration remaining: add protected HTTP routes and attach the JWT authorizer; verify tokens and enforce organizer/participant authorization in application logic. Design issuance of temporary AWS credentials for mobile WebSocket connections. Prajwal must implement authorized presigned uploads, user/key isolation, validation, content restrictions and narrowly scoped signer-role attachment. Configure a confirmed budget subscriber and CloudWatch alarm actions. Do not log tokens or credentials. No business logic, UI, or Bedrock invocation is deployed. Nova Micro is a text-only candidate, not yet integrated.
+
+Post-deployment tests: HTTP 200 with expected body; signed WebSocket ping returned pong; unsigned WebSocket handshake returned 403; table, TTL, pool/client, bucket settings, and alarm inventory were read from AWS. No end-to-end Cognito sign-in, uploads, alarm delivery, or budget delivery has been tested.

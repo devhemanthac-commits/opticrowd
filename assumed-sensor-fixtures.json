@@ -1,0 +1,760 @@
+{
+  "_meta": {
+    "description": "Mathematically verified, physically realistic ASSUMED baseline dataset for OptiCrowd core processing (pre-backend & pre-hardware calibration).",
+    "status": "ASSUMED_REALISTIC_FIXTURES_NOT_MEASURED_ON_TEAM_HARDWARE",
+    "coordinateConventions": {
+      "viewNormalized": "2D image space, top-left (0,0), +u right, +v down, range [0,1]",
+      "globalMeters": "Right-handed 3D ARCore/ARKit convention: +X right, +Y up, -Z forward, meters",
+      "opencvToARAxisFlip": "diag(1, -1, -1) applied explicitly when converting OpenCV camera pose to globalMeters"
+    },
+    "references": "Based on published ARCore/ARKit docs, Kim et al. indoor VIO drift (~1-2% flagship, ~3-5%+ mid-range Android), OpenCV IPPE_SQUARE, and MEMS bias math (06-sensor-errors-and-data-research.md)."
+  },
+  "cameraCalibration": {
+    "cameraSessionId": "cam_sess_baseline_01",
+    "facing": "rear",
+    "deviceOrientationDeg": 0,
+    "widthPx": 1920,
+    "heightPx": 1080,
+    "aspectRatio": "16:9",
+    "intrinsics": {
+      "fx": 1480.0,
+      "fy": 1480.0,
+      "cx": 960.0,
+      "cy": 540.0
+    },
+    "distortionCoeffs": {
+      "k1": -0.042,
+      "k2": 0.018,
+      "p1": 0.0004,
+      "p2": -0.0003,
+      "k3": -0.004
+    },
+    "calibrationReprojErrPx": 0.28,
+    "focusLocked": true,
+    "exposureLocked": true
+  },
+  "zoneAndAnchors": {
+    "eventId": "evt_winter_hacks_2027",
+    "zoneId": "ZONE_A",
+    "markerDictionary": "DICT_4X4_50",
+    "T_global_zone": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -2.5
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "hysteresis": {
+      "minDwellMs": 1500,
+      "borderBufferMeters": 0.25
+    },
+    "anchors": [
+      {
+        "anchorId": "ANCHOR_STAGE_LEFT",
+        "markerId": 0,
+        "isFixedInfrastructure": true,
+        "finish": "matte_non_glare",
+        "physicalSizeMeters": 0.16,
+        "globalPoseMeters": {
+          "x": -1.2,
+          "y": 0.65,
+          "z": -2.5
+        },
+        "baselineDetection": {
+          "markerId": 0,
+          "u": 0.1,
+          "v": 0.14,
+          "corners": [
+            [
+              0.075175,
+              0.095246
+            ],
+            [
+              0.125174,
+              0.095867
+            ],
+            [
+              0.124825,
+              0.184754
+            ],
+            [
+              0.074826,
+              0.184133
+            ]
+          ],
+          "cornersPx": [
+            [
+              144.34,
+              102.87
+            ],
+            [
+              240.33,
+              103.54
+            ],
+            [
+              239.66,
+              199.53
+            ],
+            [
+              143.67,
+              198.86
+            ]
+          ],
+          "sideLengthPx": 96.0,
+          "apparentAreaRatio": 0.004444,
+          "rollDeg": 0.4,
+          "dwellFrames": 8,
+          "trackingState": "normal",
+          "uncertainty": 0.0012,
+          "reprojectionErrorPx": 0.22,
+          "ippeErrorRatio": 0.18,
+          "qualityFlags": []
+        }
+      },
+      {
+        "anchorId": "ANCHOR_STAGE_RIGHT",
+        "markerId": 1,
+        "isFixedInfrastructure": true,
+        "finish": "matte_non_glare",
+        "physicalSizeMeters": 0.16,
+        "globalPoseMeters": {
+          "x": 1.2,
+          "y": 0.65,
+          "z": -2.5
+        },
+        "baselineDetection": {
+          "markerId": 1,
+          "u": 0.9,
+          "v": 0.14,
+          "corners": [
+            [
+              0.874869,
+              0.095789
+            ],
+            [
+              0.924869,
+              0.095323
+            ],
+            [
+              0.925131,
+              0.184211
+            ],
+            [
+              0.875131,
+              0.184677
+            ]
+          ],
+          "cornersPx": [
+            [
+              1679.75,
+              103.45
+            ],
+            [
+              1775.75,
+              102.95
+            ],
+            [
+              1776.25,
+              198.95
+            ],
+            [
+              1680.25,
+              199.45
+            ]
+          ],
+          "sideLengthPx": 96.0,
+          "apparentAreaRatio": 0.004445,
+          "rollDeg": -0.3,
+          "dwellFrames": 8,
+          "trackingState": "normal",
+          "uncertainty": 0.0013,
+          "reprojectionErrorPx": 0.24,
+          "ippeErrorRatio": 0.21,
+          "qualityFlags": []
+        }
+      }
+    ]
+  },
+  "opticalDetections_viewNormalized": {
+    "schemaVersion": "1.1",
+    "frame": "view-normalized",
+    "capturedAtMs": 1797616800120,
+    "note": "Exact 16:9 square corners, exact shoelace apparentAreaRatio, exact rollDeg. Guest markers are ID + (u,v) only (screen PPI varies per phone).",
+    "clean4PhoneDetections": [
+      {
+        "markerId": 10,
+        "u": 0.285,
+        "v": 0.34,
+        "corners": [
+          [
+            0.252943,
+            0.285918
+          ],
+          [
+            0.315421,
+            0.283009
+          ],
+          [
+            0.317057,
+            0.394082
+          ],
+          [
+            0.254579,
+            0.396991
+          ]
+        ],
+        "cornersPx": [
+          [
+            485.65,
+            308.79
+          ],
+          [
+            605.61,
+            305.65
+          ],
+          [
+            608.75,
+            425.61
+          ],
+          [
+            488.79,
+            428.75
+          ]
+        ],
+        "sideLengthPx": 120.0,
+        "apparentAreaRatio": 0.006944,
+        "rollDeg": -1.5,
+        "dwellFrames": 5,
+        "trackingState": "normal",
+        "uncertainty": 0.0021,
+        "reprojectionErrorPx": 0.31,
+        "ippeErrorRatio": 0.27,
+        "qualityFlags": [],
+        "participantId": "p_uuid_01a9f2",
+        "estimatedPhysicalMarkerWidthM": null
+      },
+      {
+        "markerId": 11,
+        "u": 0.71,
+        "v": 0.348,
+        "corners": [
+          [
+            0.679921,
+            0.292238
+          ],
+          [
+            0.741366,
+            0.294526
+          ],
+          [
+            0.740079,
+            0.403762
+          ],
+          [
+            0.678634,
+            0.401474
+          ]
+        ],
+        "cornersPx": [
+          [
+            1305.45,
+            315.62
+          ],
+          [
+            1423.42,
+            318.09
+          ],
+          [
+            1420.95,
+            436.06
+          ],
+          [
+            1302.98,
+            433.59
+          ]
+        ],
+        "sideLengthPx": 118.0,
+        "apparentAreaRatio": 0.006715,
+        "rollDeg": 1.2,
+        "dwellFrames": 5,
+        "trackingState": "normal",
+        "uncertainty": 0.0024,
+        "reprojectionErrorPx": 0.34,
+        "ippeErrorRatio": 0.29,
+        "qualityFlags": [],
+        "participantId": "p_uuid_02b8e4",
+        "estimatedPhysicalMarkerWidthM": null
+      },
+      {
+        "markerId": 12,
+        "u": 0.292,
+        "v": 0.725,
+        "corners": [
+          [
+            0.259649,
+            0.665858
+          ],
+          [
+            0.325267,
+            0.667487
+          ],
+          [
+            0.324351,
+            0.784142
+          ],
+          [
+            0.258733,
+            0.782513
+          ]
+        ],
+        "cornersPx": [
+          [
+            498.53,
+            719.13
+          ],
+          [
+            624.51,
+            720.89
+          ],
+          [
+            622.75,
+            846.87
+          ],
+          [
+            496.77,
+            845.11
+          ]
+        ],
+        "sideLengthPx": 126.0,
+        "apparentAreaRatio": 0.007656,
+        "rollDeg": 0.8,
+        "dwellFrames": 5,
+        "trackingState": "normal",
+        "uncertainty": 0.002,
+        "reprojectionErrorPx": 0.29,
+        "ippeErrorRatio": 0.24,
+        "qualityFlags": [],
+        "participantId": "p_uuid_03c7d6",
+        "estimatedPhysicalMarkerWidthM": null
+      },
+      {
+        "markerId": 13,
+        "u": 0.704,
+        "v": 0.718,
+        "corners": [
+          [
+            0.670547,
+            0.662735
+          ],
+          [
+            0.735087,
+            0.658528
+          ],
+          [
+            0.737453,
+            0.773265
+          ],
+          [
+            0.672913,
+            0.777472
+          ]
+        ],
+        "cornersPx": [
+          [
+            1287.45,
+            715.75
+          ],
+          [
+            1411.37,
+            711.21
+          ],
+          [
+            1415.91,
+            835.13
+          ],
+          [
+            1291.99,
+            839.67
+          ]
+        ],
+        "sideLengthPx": 124.0,
+        "apparentAreaRatio": 0.007415,
+        "rollDeg": -2.1,
+        "dwellFrames": 4,
+        "trackingState": "normal",
+        "uncertainty": 0.0026,
+        "reprojectionErrorPx": 0.36,
+        "ippeErrorRatio": 0.31,
+        "qualityFlags": [],
+        "participantId": "p_uuid_04d6c8",
+        "estimatedPhysicalMarkerWidthM": null
+      }
+    ],
+    "edgeCaseRejectedDetections": [
+      {
+        "markerId": 14,
+        "u": 0.512,
+        "v": 0.54,
+        "corners": [
+          [
+            0.498708,
+            0.506994
+          ],
+          [
+            0.530566,
+            0.51637
+          ],
+          [
+            0.525292,
+            0.573006
+          ],
+          [
+            0.493434,
+            0.56363
+          ]
+        ],
+        "cornersPx": [
+          [
+            957.52,
+            547.55
+          ],
+          [
+            1018.69,
+            557.68
+          ],
+          [
+            1008.56,
+            618.85
+          ],
+          [
+            947.39,
+            608.72
+          ]
+        ],
+        "sideLengthPx": 62.0,
+        "apparentAreaRatio": 0.001854,
+        "rollDeg": 9.4,
+        "dwellFrames": 3,
+        "trackingState": "limited",
+        "uncertainty": 0.0185,
+        "reprojectionErrorPx": 1.42,
+        "ippeErrorRatio": 0.91,
+        "qualityFlags": [
+          "LOW_CONTRAST",
+          "OBLIQUE_ANGLE",
+          "IPPE_FLIP_RISK"
+        ]
+      },
+      {
+        "markerId": 15,
+        "u": 0.032,
+        "v": 0.48,
+        "corners": [
+          [
+            0.006985,
+            0.441341
+          ],
+          [
+            0.053745,
+            0.435528
+          ],
+          [
+            0.057015,
+            0.518659
+          ],
+          [
+            0.010255,
+            0.524472
+          ]
+        ],
+        "cornersPx": [
+          [
+            13.41,
+            476.65
+          ],
+          [
+            103.19,
+            470.37
+          ],
+          [
+            109.47,
+            560.15
+          ],
+          [
+            19.69,
+            566.43
+          ]
+        ],
+        "sideLengthPx": 90.0,
+        "apparentAreaRatio": 0.003906,
+        "rollDeg": -4.0,
+        "dwellFrames": 1,
+        "trackingState": "lost",
+        "uncertainty": 0.041,
+        "reprojectionErrorPx": 2.85,
+        "ippeErrorRatio": 0.97,
+        "qualityFlags": [
+          "EDGE_CLIPPED",
+          "GLARE_BLOOM"
+        ]
+      }
+    ]
+  },
+  "native6DoFPoses_globalMeters": [
+    {
+      "participantId": "p_uuid_01a9f2",
+      "zoneId": "ZONE_A",
+      "mapVersion": 1,
+      "seq": 14,
+      "frame": "global-meters",
+      "platform": "IOS_ARKIT",
+      "deviceTier": "flagship_with_lidar",
+      "hasDepthOrLiDAR": true,
+      "p_local": {
+        "x": -0.6,
+        "y": 0.35,
+        "z": 0.0
+      },
+      "position": {
+        "x": -0.6,
+        "y": 0.35,
+        "z": -2.5
+      },
+      "orientationQuat": {
+        "x": 0.034722,
+        "y": 0.013537,
+        "z": -0.013537,
+        "w": 0.999214
+      },
+      "trackingState": "normal",
+      "rawPlatformReason": "NONE",
+      "lastAnchorId": "ANCHOR_STAGE_LEFT",
+      "timeSinceAnchorSec": 18.4,
+      "distanceSinceAnchorM": 0.65,
+      "estimatedUncertaintyM": 0.018,
+      "uncertaintyBasis": "ASSUMED_HEURISTIC (~1.5% flagship drift + initial anchor alignment)"
+    },
+    {
+      "participantId": "p_uuid_02b8e4",
+      "zoneId": "ZONE_A",
+      "mapVersion": 1,
+      "seq": 12,
+      "frame": "global-meters",
+      "platform": "ANDROID_ARCORE",
+      "deviceTier": "flagship_monocular",
+      "hasDepthOrLiDAR": false,
+      "p_local": {
+        "x": 0.6,
+        "y": 0.33,
+        "z": 0.02
+      },
+      "position": {
+        "x": 0.6,
+        "y": 0.33,
+        "z": -2.48
+      },
+      "orientationQuat": {
+        "x": 0.027733,
+        "y": -0.017737,
+        "z": 0.010953,
+        "w": 0.999398
+      },
+      "trackingState": "normal",
+      "rawPlatformReason": "NONE",
+      "lastAnchorId": "ANCHOR_STAGE_RIGHT",
+      "timeSinceAnchorSec": 21.0,
+      "distanceSinceAnchorM": 0.72,
+      "estimatedUncertaintyM": 0.025,
+      "uncertaintyBasis": "ASSUMED_HEURISTIC (~2% flagship Android monocular drift)"
+    },
+    {
+      "participantId": "p_uuid_03c7d6",
+      "zoneId": "ZONE_A",
+      "mapVersion": 1,
+      "seq": 9,
+      "frame": "global-meters",
+      "platform": "ANDROID_ARCORE",
+      "deviceTier": "midrange_monocular",
+      "hasDepthOrLiDAR": false,
+      "p_local": {
+        "x": -0.58,
+        "y": -0.35,
+        "z": -0.02
+      },
+      "position": {
+        "x": -0.58,
+        "y": -0.35,
+        "z": -2.52
+      },
+      "orientationQuat": {
+        "x": 0.048024,
+        "y": 0.006638,
+        "z": 0.006638,
+        "w": 0.998802
+      },
+      "trackingState": "limited",
+      "rawPlatformReason": "INSUFFICIENT_LIGHT",
+      "lastAnchorId": "ANCHOR_STAGE_LEFT",
+      "timeSinceAnchorSec": 46.2,
+      "distanceSinceAnchorM": 1.85,
+      "estimatedUncertaintyM": 0.115,
+      "uncertaintyBasis": "ASSUMED_HEURISTIC (~4-5%+ mid-range Android drift, elevated in low light -> HOLD/REANCHOR)"
+    },
+    {
+      "participantId": "p_uuid_04d6c8",
+      "zoneId": "ZONE_A",
+      "mapVersion": 1,
+      "seq": 4,
+      "frame": "global-meters",
+      "platform": "ANDROID_ARCORE",
+      "deviceTier": "no_ar_fallback",
+      "hasDepthOrLiDAR": false,
+      "p_local": {
+        "x": 0.62,
+        "y": -0.34,
+        "z": 0.01
+      },
+      "position": {
+        "x": 0.62,
+        "y": -0.34,
+        "z": -2.49
+      },
+      "orientationQuat": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.018325,
+        "w": 0.999832
+      },
+      "trackingState": "lost",
+      "rawPlatformReason": "CAMERA_UNAVAILABLE",
+      "lastAnchorId": null,
+      "timeSinceAnchorSec": null,
+      "distanceSinceAnchorM": null,
+      "estimatedUncertaintyM": null,
+      "mappingFallback": "OPTICAL_STATIC_OR_MANUAL_GRID",
+      "uncertaintyBasis": "No active VIO -> rely on approved static/optical (u,v) mapping"
+    }
+  ],
+  "imuMotionGuardExamples": [
+    {
+      "participantId": "p_uuid_01a9f2",
+      "isFusedSensor": true,
+      "samplingHz": 10,
+      "linearAccelMagMps2": 0.04,
+      "angularVelMagRadps": 0.03,
+      "motionState": "STATIONARY",
+      "note": "Normal hand micro-tremor; ignore, retain valid pose."
+    },
+    {
+      "participantId": "p_uuid_02b8e4",
+      "isFusedSensor": true,
+      "samplingHz": 10,
+      "linearAccelMagMps2": 0.09,
+      "angularVelMagRadps": 0.68,
+      "motionState": "ROTATING",
+      "note": "Rotation alone is NOT translation; keep position, update tilt only."
+    },
+    {
+      "participantId": "p_uuid_03c7d6",
+      "isFusedSensor": true,
+      "samplingHz": 50,
+      "linearAccelMagMps2": 1.65,
+      "angularVelMagRadps": 0.42,
+      "motionState": "TRANSLATING",
+      "note": "Walking detected; NEVER integrate to XYZ. Wait for ARCore pose or request re-anchor."
+    }
+  ],
+  "clockSyncDiagnostics": {
+    "participantId": "p_uuid_01a9f2",
+    "monotonicClockType": "CACurrentMediaTime_or_elapsedRealtimeNanos",
+    "trueSimulatedServerMinusClientMs": 1797616790000.0,
+    "samples": [
+      {
+        "t1MonotonicMs": 10120.0,
+        "t2ServerRecvMs": 1797616800139.0,
+        "t3ServerSendMs": 1797616800140.8,
+        "t4MonotonicMs": 10162.8,
+        "rttMs": 41.0,
+        "clockOffsetMs": 1797616789998.5,
+        "uncertaintyMs": 20.5
+      },
+      {
+        "t1MonotonicMs": 10270.0,
+        "t2ServerRecvMs": 1797616800284.0,
+        "t3ServerSendMs": 1797616800285.4,
+        "t4MonotonicMs": 10300.4,
+        "rttMs": 29.0,
+        "clockOffsetMs": 1797616789999.5,
+        "uncertaintyMs": 14.5
+      },
+      {
+        "t1MonotonicMs": 10420.0,
+        "t2ServerRecvMs": 1797616800488.0,
+        "t3ServerSendMs": 1797616800490.0,
+        "t4MonotonicMs": 10514.0,
+        "rttMs": 92.0,
+        "clockOffsetMs": 1797616790022.0,
+        "uncertaintyMs": 46.0
+      },
+      {
+        "t1MonotonicMs": 10570.0,
+        "t2ServerRecvMs": 1797616800582.5,
+        "t3ServerSendMs": 1797616800583.8,
+        "t4MonotonicMs": 10597.3,
+        "rttMs": 26.0,
+        "clockOffsetMs": 1797616789999.5,
+        "uncertaintyMs": 13.0
+      },
+      {
+        "t1MonotonicMs": 10720.0,
+        "t2ServerRecvMs": 1797616800736.0,
+        "t3ServerSendMs": 1797616800737.6,
+        "t4MonotonicMs": 10755.1,
+        "rttMs": 33.5,
+        "clockOffsetMs": 1797616789999.25,
+        "uncertaintyMs": 16.75
+      },
+      {
+        "t1MonotonicMs": 10870.0,
+        "t2ServerRecvMs": 1797616800883.2,
+        "t3ServerSendMs": 1797616800884.6,
+        "t4MonotonicMs": 10899.4,
+        "rttMs": 28.0,
+        "clockOffsetMs": 1797616789999.2,
+        "uncertaintyMs": 14.0
+      }
+    ],
+    "selectedBestSampleIndex": 3,
+    "note": "Sample index 2 (RTT=92ms, asymmetric) MUST be rejected; index 3 (RTT=26ms) gives clockOffsetMs accuracy within \u00b113ms."
+  },
+  "deviceCapabilitiesContext": {
+    "participantId": "p_uuid_01a9f2",
+    "arSupported": true,
+    "hasDepthOrLiDAR": true,
+    "mappingSource": "NATIVE_ARKIT",
+    "visibilityState": "FOREGROUND",
+    "batteryPct": 78,
+    "thermalState": "nominal",
+    "reducedMotionEnabled": false,
+    "piiIncluded": false
+  }
+}
