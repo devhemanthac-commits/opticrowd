@@ -1,10 +1,14 @@
 <div align="center">
 
+<img src="./.github/assets/opticrowd-banner.svg" alt="OptiCrowd product hub banner: Every phone. One crowd." width="960" />
+
 # ✨ OptiCrowd
 
-### Synchronized Spatial Crowd Lighting Platform
+OptiCrowd turns audience phone screens into pixels for a coordinated light show. Organisers set the cue; attendee devices render their colours locally.
 
-Turn thousands of audience smartphones into one unified, high-precision spatial canvas — powered by optical ArUco mapping, real-time inertial step tracking, deterministic 60 fps shaders, and AWS serverless infrastructure.
+[Watch the Team ACE demo](https://youtu.be/4yxk3jGGZOI?si=kNQrZxbj7gtnau8p) · [Architecture](./docs/OPTICROWD_MAIN.md) · [Show quickstart](./docs/SHOW-QUICKSTART.md)
+
+[![PR checks](https://github.com/devhemanthac-commits/opticrowd/actions/workflows/quality.yml/badge.svg?branch=main&event=push)](https://github.com/devhemanthac-commits/opticrowd/actions/workflows/quality.yml?query=branch%3Amain)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=for-the-badge)](./LICENSE)
 [![Release v1.1.0](https://img.shields.io/github/v/release/devhemanthac-commits/opticrowd?style=for-the-badge&color=2563EB&label=Release)](https://github.com/devhemanthac-commits/opticrowd/releases/latest)
@@ -33,8 +37,6 @@ Turn thousands of audience smartphones into one unified, high-precision spatial 
 </div>
 
 ---
-Youtube video: https://youtu.be/4yxk3jGGZOI?si=kNQrZxbj7gtnau8p
-
 ## 💡 The Idea & Product Overview
 
 Concerts, stadium openers, sports halftime shows, and large festivals spend **$100,000+ per event** on single-use RF/IR LED wristbands that drive heavy plastic and battery waste. Conventional smartphone light apps break down in real venues because GPS fails indoors and drifts **5–10 meters** outdoors, while streaming live video frames saturates cellular and Wi-Fi capacity.
@@ -143,6 +145,11 @@ opticrowd/ (main)
 ```
 
 ---
+
+## 🔍 Pull request checks
+
+Target the branch you changed. GitHub Actions runs branch-specific checks on the proposed merge, including PRs from forks. GitHub may ask a maintainer to approve the first workflow run from a new contributor. Once the upstream [CodeRabbit app](https://github.com/apps/coderabbitai) is installed, it reviews ready PRs and follow-up commits; review feedback is advisory. A maintainer still decides when to merge.
+
 
 ## 🛡️ Built by Team ACE (`EVNFTB`)
 
