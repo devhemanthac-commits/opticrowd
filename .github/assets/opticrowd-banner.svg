@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="title desc">
+  <title id="title">OptiCrowd · ATTENDEE PLATFORM</title>
+  <desc id="desc">Join the show. Become a pixel. A gentle colour wave runs across a grid of crowd pixels.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#101d37"/><stop offset="1" stop-color="#050a16"/></linearGradient>
+    <linearGradient id="edge"><stop stop-color="#55d9ff"/><stop offset="1" stop-color="#74f4ba"/></linearGradient>
+    <pattern id="fine" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8497bd" stroke-opacity=".08"/></pattern>
+  </defs>
+  <style>
+    .p { animation: wave 6.4s ease-in-out infinite; }
+    @keyframes wave { 0%,68%,100% { opacity:.25; } 34% { opacity:.79; } }
+    @media (prefers-reduced-motion: reduce) { .p { animation:none; } }
+  </style>
+  <rect x="1" y="1" width="958" height="238" rx="24" fill="url(#night)" stroke="#304563" stroke-width="2"/>
+  <rect x="3" y="3" width="954" height="234" rx="22" fill="url(#fine)"/>
+  <path d="M54 196H490" stroke="url(#edge)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="57" cy="53" r="4" fill="#74f4ba"/>
+  <text x="72" y="58" fill="#55d9ff" font-family="monospace" font-size="17" letter-spacing="3">OPTICROWD // ATTENDEE PLATFORM</text>
+  <text x="50" y="126" fill="#f4f7ff" font-family="system-ui, sans-serif" font-weight="750" font-size="61" letter-spacing="-2">Attendee</text>
+  <text x="54" y="163" fill="#c8d6ed" font-family="system-ui, sans-serif" font-size="24">Join the show. Become a pixel.</text>
+  <rect x="593" y="30" width="306" height="178" rx="14" fill="#081121" fill-opacity=".8" stroke="#243656"/>
+  <rect class="p" x="611" y="46" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.17" style="animation-delay:-2.08s"/>
+  <rect class="p" x="642" y="46" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.38" style="animation-delay:-1.60s"/>
+  <rect class="p" x="673" y="46" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.59" style="animation-delay:-1.28s"/>
+  <rect class="p" x="704" y="46" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.24" style="animation-delay:-0.96s"/>
+  <rect class="p" x="735" y="46" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.45" style="animation-delay:-0.96s"/>
+  <rect class="p" x="766" y="46" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.66" style="animation-delay:-0.96s"/>
+  <rect class="p" x="797" y="46" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.31" style="animation-delay:-1.28s"/>
+  <rect class="p" x="828" y="46" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.52" style="animation-delay:-1.60s"/>
+  <rect class="p" x="859" y="46" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.17" style="animation-delay:-2.08s"/>
+  <rect class="p" x="611" y="77" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.24" style="animation-delay:-1.92s"/>
+  <rect class="p" x="642" y="77" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.45" style="animation-delay:-1.44s"/>
+  <rect class="p" x="673" y="77" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.66" style="animation-delay:-0.96s"/>
+  <rect class="p" x="704" y="77" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.31" style="animation-delay:-0.64s"/>
+  <rect class="p" x="735" y="77" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.52" style="animation-delay:-0.48s"/>
+  <rect class="p" x="766" y="77" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.17" style="animation-delay:-0.64s"/>
+  <rect class="p" x="797" y="77" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.38" style="animation-delay:-0.96s"/>
+  <rect class="p" x="828" y="77" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.59" style="animation-delay:-1.44s"/>
+  <rect class="p" x="859" y="77" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.24" style="animation-delay:-1.92s"/>
+  <rect class="p" x="611" y="108" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.31" style="animation-delay:-1.92s"/>
+  <rect class="p" x="642" y="108" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.52" style="animation-delay:-1.44s"/>
+  <rect class="p" x="673" y="108" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.17" style="animation-delay:-0.96s"/>
+  <rect class="p" x="704" y="108" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.38" style="animation-delay:-0.48s"/>
+  <rect class="p" x="735" y="108" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.59" style="animation-delay:-0.00s"/>
+  <rect class="p" x="766" y="108" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.24" style="animation-delay:-0.48s"/>
+  <rect class="p" x="797" y="108" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.45" style="animation-delay:-0.96s"/>
+  <rect class="p" x="828" y="108" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.66" style="animation-delay:-1.44s"/>
+  <rect class="p" x="859" y="108" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.31" style="animation-delay:-1.92s"/>
+  <rect class="p" x="611" y="139" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.38" style="animation-delay:-1.92s"/>
+  <rect class="p" x="642" y="139" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.59" style="animation-delay:-1.44s"/>
+  <rect class="p" x="673" y="139" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.24" style="animation-delay:-0.96s"/>
+  <rect class="p" x="704" y="139" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.45" style="animation-delay:-0.64s"/>
+  <rect class="p" x="735" y="139" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.66" style="animation-delay:-0.48s"/>
+  <rect class="p" x="766" y="139" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.31" style="animation-delay:-0.64s"/>
+  <rect class="p" x="797" y="139" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.52" style="animation-delay:-0.96s"/>
+  <rect class="p" x="828" y="139" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.17" style="animation-delay:-1.44s"/>
+  <rect class="p" x="859" y="139" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.38" style="animation-delay:-1.92s"/>
+  <rect class="p" x="611" y="170" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.45" style="animation-delay:-2.08s"/>
+  <rect class="p" x="642" y="170" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.66" style="animation-delay:-1.60s"/>
+  <rect class="p" x="673" y="170" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.31" style="animation-delay:-1.28s"/>
+  <rect class="p" x="704" y="170" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.52" style="animation-delay:-0.96s"/>
+  <rect class="p" x="735" y="170" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.17" style="animation-delay:-0.96s"/>
+  <rect class="p" x="766" y="170" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.38" style="animation-delay:-0.96s"/>
+  <rect class="p" x="797" y="170" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.59" style="animation-delay:-1.28s"/>
+  <rect class="p" x="828" y="170" width="23" height="23" rx="5" fill="#55d9ff" opacity="0.24" style="animation-delay:-1.60s"/>
+  <rect class="p" x="859" y="170" width="23" height="23" rx="5" fill="#74f4ba" opacity="0.45" style="animation-delay:-2.08s"/>
+  <text x="594" y="225" fill="#74f4ba" font-family="monospace" font-size="10" letter-spacing="2">JOIN / MAP / PLAY</text>
+</svg>
