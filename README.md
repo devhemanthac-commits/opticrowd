@@ -123,7 +123,7 @@ cd Core && npm test
 
 ## 🔍 Pull request checks
 
-Target the branch you changed. GitHub Actions runs branch-specific checks on the proposed merge, including PRs from forks. GitHub may ask a maintainer to approve the first workflow run from a new contributor. Once the upstream [CodeRabbit app](https://github.com/apps/coderabbitai) is installed, it reviews ready PRs and follow-up commits; review feedback is advisory. A maintainer still decides when to merge.
+Target the branch you changed. GitHub Actions runs branch-specific checks on the proposed merge, including PRs from forks. GitHub may ask a maintainer to approve the first workflow run from a new contributor. The upstream [CodeRabbit app](https://github.com/apps/coderabbitai) is configured to review ready PRs and follow-up commits when the repository is eligible. If CodeRabbit skips an automatic review, follow the bot’s **Trigger review** prompt or use the [manual review command](https://docs.coderabbit.ai/guides/commands#manually-request-code-reviews). Its feedback is advisory. A maintainer still decides when to merge.
 
 
 ## 🛡️ Team ACE (`EVNFTB`)
