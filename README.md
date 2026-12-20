@@ -1,8 +1,14 @@
 <div align="center">
 
-# 📱 OptiCrowd — Attendee Web & Android App (`user` branch)
+<img src="./.github/assets/opticrowd-banner.svg" alt="OptiCrowd attendee platform banner: Join the show. Become a pixel." width="960" />
 
-**Participant applications: Native Android Kotlin/Compose App, Attendee React 19 Web Platform, Live Step & ArUco Spatial Sync — engineered by Team ACE (`EVNFTB`).**
+# 📱 OptiCrowd · Attendee
+
+Join by QR code or event code, show your marker for spatial mapping, and play lighting cues in sync on the web or on Android.
+
+[Web app](./design/) · [Android app](./OptiCrowdMobile/) · [Shared rendering engine](./Core/)
+
+[![PR checks](https://github.com/devhemanthac-commits/opticrowd/actions/workflows/quality.yml/badge.svg?branch=user&event=push)](https://github.com/devhemanthac-commits/opticrowd/actions/workflows/quality.yml?query=branch%3Auser)
 
 [![Team ACE](https://img.shields.io/badge/Team_ACE-EVNFTB-7C3AED?style=for-the-badge)](#%EF%B8%8F-team-ace-evnftb)
 [![Android Compose](https://img.shields.io/badge/Android-Kotlin_%2B_Jetpack_Compose-10B981?style=for-the-badge&logo=android&logoColor=white)](./OptiCrowdMobile)
@@ -114,6 +120,11 @@ cd Core && npm test
 ```
 
 ---
+
+## 🔍 Pull request checks
+
+Target the branch you changed. GitHub Actions runs branch-specific checks on the proposed merge, including PRs from forks. GitHub may ask a maintainer to approve the first workflow run from a new contributor. Once the upstream [CodeRabbit app](https://github.com/apps/coderabbitai) is installed, it reviews ready PRs and follow-up commits; review feedback is advisory. A maintainer still decides when to merge.
+
 
 ## 🛡️ Team ACE (`EVNFTB`)
 
