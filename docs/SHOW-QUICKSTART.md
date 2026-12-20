@@ -10,7 +10,7 @@ Use a Windows computer and two phones on one trusted private Wi-Fi network. This
 
 ## Connect the phones
 
-Install `release/OptiCrowd-release.apk` version 1.1.0 on both Android devices. Only scan QR codes displayed by your own controller.
+Install [`OptiCrowd-Organizer-release.apk`](https://github.com/devhemanthac-commits/opticrowd/releases/latest/download/OptiCrowd-Organizer-release.apk) on the organizer/scanner Android device and [`OptiCrowd-User-release.apk`](https://github.com/devhemanthac-commits/opticrowd/releases/latest/download/OptiCrowd-User-release.apk) on attendee devices (version 1.1.0). Only scan QR codes displayed by your own controller.
 
 1. On phone 1 choose **Join → Scan Event / Scanner QR**. Scan the event QR. Keep the black-and-white square facing the scanner. Repeat for up to four attendees. The manual code field in the APK is for cloud events.
 2. On the computer choose **Pair Scanner**. Keep this second QR private. On phone 2 choose **Scanner → Scan Controller Pairing QR** and scan it. Point the rear camera at the attendee screens. Hold steady until markers stabilize and select **Capture & Submit Map**.

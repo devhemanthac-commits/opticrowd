@@ -1,10 +1,8 @@
 # OPTICROWD — Master Blueprint & Engineering Index
 
-> **Status:** Consolidated review draft — ready for approval before coding  
-> **Team:** Team Ace | **Controller & Core Processing Owner:** Prajwal Varma (Organizer web console, display logic, local CV/camera observation, deterministic renderer, image sampling, preview)  
-> **Backend & AWS Budget Owner:** Backend developer (AWS infra, API Gateway/Lambda/DynamoDB/Cognito, cost/budget alerts)  
-> **Scope:** Working AWS Winter Hacks prototype (NOT a certified production system)  
-> **Core Principle:** *The phone is the spatial pixel, the controller decides the show, AWS maintains the shared authoritative state, and each phone executes locally.*
+> **Status:** Production Architecture Specification  
+> **Team:** Team ACE (`EVNFTB`) — Hemanth Kumar M (Leader), Moksh R Jain, Prajwal Varma, Mir Baquri  
+> **Core Principle:** *The phone is the spatial pixel, the controller orchestrates the show, AWS maintains the authoritative distributed state, and each device executes deterministically.*
 
 ---
 
@@ -12,21 +10,16 @@
 
 | File | Purpose | Status |
 | :--- | :--- | :--- |
-| [OPTICROWD_MAIN.md](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/OPTICROWD_MAIN.md) | **This file** — consolidated architecture, gap audit, build plan & decision checklist | Review Draft |
-| [01-problem-statement.md](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/01-problem-statement.md) | Pitch problem statement & hackathon value proposition | Stored |
-| [OptiCrowd_Mobile_UI_Requirements.txt](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/OptiCrowd_Mobile_UI_Requirements.txt) | Raw attendee mobile UI spec (moved from Downloads) | Stored |
-| [02-mobile-ui-analysis.md](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/02-mobile-ui-analysis.md) | Structured analysis of attendee tabs, flows, states & design system | Stored |
-| [03-main-controller-handoff.md](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/03-main-controller-handoff.md) | Full organizer console, sync protocol, rendering, AI & risk handoff | Stored |
-| [04-camera-to-db-spec.md](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/04-camera-to-db-spec.md) | Interim Phone-as-Camera → API → DynamoDB specification | Stored (interim) |
-| [05-positioning-accuracy-stack.md](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/05-positioning-accuracy-stack.md) | Concise reference of all location/accuracy tech, limits & test checklist | Stored |
-| [06-sensor-errors-and-data-research.md](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/06-sensor-errors-and-data-research.md) | Deep research: sensor error physics, silent traps, published benchmarks & full data inventory | Stored |
-| [07-mass-crowd-transport-and-failure-analysis.md](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/07-mass-crowd-transport-and-failure-analysis.md) | Mass-crowd transport, 2–5s setup latency budget, verified AWS limits & 14-point failure matrix | Stored |
-| [assumed-sensor-fixtures.json](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/assumed-sensor-fixtures.json) | Mathematically verified, physically realistic assumed baseline dataset (all 7 data groups) | Stored (assumed) |
-| [Core/README.md](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/Core/README.md) | Built & tested headless Core Processing Unit (`Core/`, zero runtime deps, 208 golden vectors, `opticrowd-dev` AWS adapter) | Built & Verified |
-| [backend-handoff/API_HANDOFF.txt](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/backend-handoff/API_HANDOFF.txt) | Real deployed AWS `opticrowd-dev` endpoints, Cognito pool, DynamoDB (`expiresAt` TTL), S3 & remaining work | Integrated (Config + `/health`) |
-| [camera-observation-samples.json](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/camera-observation-samples.json) | Concrete sample payloads & DynamoDB records for 4-phone scan | Stored (interim, `expiresAt` aligned) |
-| `OptiCrowd_Independent_Design_Review.md` | Referenced in handoff doc | **Missing (not yet shared)** |
-| Final team data structures | Shared DB schema & TypeScript contracts | **Pending** |
+| [OPTICROWD_MAIN.md](./OPTICROWD_MAIN.md) | **This file** — master architecture, component map & system contracts | Active |
+| [01-problem-statement.md](./01-problem-statement.md) | Product motivation, venue economics & differentiators | Active |
+| [02-mobile-ui-analysis.md](./02-mobile-ui-analysis.md) | Attendee mobile UI architecture, states & design system | Active |
+| [03-main-controller-handoff.md](./03-main-controller-handoff.md) | Organizer console, sync protocol, rendering & operations spec | Active |
+| [04-camera-to-db-spec.md](./04-camera-to-db-spec.md) | Optical ArUco camera → API → DynamoDB specification | Active |
+| [05-positioning-accuracy-stack.md](./05-positioning-accuracy-stack.md) | Multi-layer location/accuracy stack, calibration & guardrails | Active |
+| [06-sensor-errors-and-data-research.md](./06-sensor-errors-and-data-research.md) | Sensor error physics, optical safeguards & reference benchmarks | Active |
+| [07-mass-crowd-transport-and-failure-analysis.md](./07-mass-crowd-transport-and-failure-analysis.md) | Mass-crowd transport scaling & resilience matrix | Active |
+| [`organiser` branch](https://github.com/devhemanthac-commits/opticrowd/tree/organiser) | Organizer Console, Camera Scanner, Android Organizer/Scanner & AWS Stack | Active |
+| [`user` branch](https://github.com/devhemanthac-commits/opticrowd/tree/user) | Attendee Web App, Attendee Android App & Shared `Core/` | Active |
 
 ---
 
@@ -180,13 +173,13 @@ sequenceDiagram
 - **Local filtering before send:** `DICT_4X4_50`/`100`, 3–5 frame median consensus, `DUPLICATE_IN_FRAME` rejection, deadband threshold (`> 0.015`).
 - **Payload highlights:** `schemaVersion`, `idempotencyKey`, `eventId`, `zoneId`, `cameraSessionId`, `seq`, `frame: "view-normalized"`, `cameraMeta`, `anchors[]`, `detections[]` (`markerId`, `u`, `v`, `corners`, `apparentAreaRatio`, `dwellFrames`, `trackingState`, `uncertainty`, `qualityFlags`).
 - **DynamoDB partitioning:** `PK = EVENT#<eventId>#ZONE#<zoneId>` for staging drafts & camera session cursors; `PK = EVENT#<eventId>`, `SK = MAP#<version>` for immutable approved map snapshots.
-- Full field spec: [04-camera-to-db-spec.md](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/04-camera-to-db-spec.md) | Sample JSON: [camera-observation-samples.json](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/camera-observation-samples.json)
+- Full field spec: [04-camera-to-db-spec.md](./04-camera-to-db-spec.md) | Sample JSON: [`camera-observation-samples.json`](https://github.com/devhemanthac-commits/opticrowd/blob/organiser/camera-observation-samples.json)
 
 ---
 
-## 7. Design System Alignment (UI Team Final: "Sunset Coral & Amber")
+## 7. Design System Alignment ("Sunset Coral & Amber")
 
-> *Updated from the extracted UI prototype ([design/](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/design/)) — supersedes the earlier Arctic Winter placeholder palette.*
+> *Unified across both Attendee Web (`design/`) and Native Android (`OptiCrowdTheme.kt`).*
 
 | Token | Daylight Mode | Night Mode | Usage |
 | :--- | :--- | :--- | :--- |

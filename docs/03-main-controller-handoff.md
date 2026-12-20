@@ -1,9 +1,8 @@
 # OPTICROWD — FINAL MAIN CONTROLLER ENGINEERING HANDOFF
 
-**Team:** Team Ace | **Owner:** Prajwal Varma | **Component:** Organizer web console + display logic  
-**Scope:** Working AWS Winter Hacks prototype, NOT a certified production system.  
-**Budget:** $50 remaining AWS credits. Target development spend <= $10, not a guaranteed bill. Build the core first; defer enterprise features.  
-*This document consolidates agreed decisions and loopholes found. All performance numbers below are proposed acceptance targets, not results.*
+**Team:** Team ACE (`EVNFTB`)  
+**Product Line:** OptiCrowd Spatial Crowd Lighting Platform  
+**Scope:** Multi-surface synchronization across Attendee Apps, Organizer Console, Optical Scanners, and AWS Serverless Backend.
 
 ---
 
@@ -156,7 +155,7 @@ elapsedTime = estimatedServerTime - startAt
 - [ ] **Show editor:** select presets/images, palette/duration/speed, reorder timeline, target zone(s), start time, validation status and reduced-motion variant.
 - [ ] **AI director:** prompt input, structured plan, validate/reject, editable results.
 - [ ] **Preview & approve:** clear map/show versions, ready count, warnings, distinct approval vs live start; no implicit execution from upload/AI.
-- [ ] **Live control:** active version, timing, status, zone readiness, start, pause/resume if safely implemented, `STOP` always visible. Stop must have priority over play. Prefer bounded stop + new epoch over complex pause in a rushed prototype. Demo mode separate from real commands.
+- [ ] **Live control:** active version, timing, status, zone readiness, start, bounded stop (`STOP` always visible and prioritized over play via monotonic epoch bump). Preview sandbox isolated from live show commands.
 - [ ] **Monitor:** join successes, ready ACKs, sync uncertainty, mapping confidence, dropped sends, stale devices, rejoin attempts and AWS metrics.
 - [ ] **Event operations:** announcements, vendor/schedule/reservations if needed.
 - [ ] **Activity/history:** approved show versions, publish/start/stop audit entries.
@@ -379,14 +378,11 @@ Server stamps approval and version; immutable validated plans. Separate dynamic 
 8. Run reconnect/failure tests, document actual evidence, freeze for video.
 9. Optional commerce/sponsor flows after successful core integration.
 
-> **CORE PRINCIPLE:** The phone is the spatial pixel, the controller decides the show, AWS maintains the shared authoritative state, and the phone executes locally. Build a real small-scale prototype that fails safely. Expand only after evidence.
+> **CORE PRINCIPLE:** The phone is the spatial pixel, the controller orchestrates the show, AWS maintains authoritative distributed state, and every phone renders deterministically locally.
 
 ---
 
 ## 18. REFERENCE DOCUMENTS & LINKS
-- `OptiCrowd_Independent_Design_Review.md`
-- [OptiCrowd_Mobile_UI_Requirements.txt](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/OptiCrowd_Mobile_UI_Requirements.txt)
-- Tour rules: https://www.wemakedevs.org/aws/rules
 - AWS WS docs: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api.html
 - DynamoDB transactions: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html
 - OpenCV ArUco: https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html

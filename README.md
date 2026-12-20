@@ -2,12 +2,14 @@
 
 # ✨ OptiCrowd
 
-**Turn any crowd's smartphones into a synchronized spatial light canvas — zero LED wristbands, zero GPS drift, zero hardware lock-in.**
+### Synchronized Spatial Crowd Lighting Platform
+
+Turn thousands of audience smartphones into one unified, high-precision spatial canvas — powered by optical ArUco mapping, real-time inertial step tracking, deterministic 60 fps shaders, and AWS serverless infrastructure.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=for-the-badge)](./LICENSE)
-[![Latest Release](https://img.shields.io/github/v/release/devhemanthac-commits/opticrowd?style=for-the-badge&color=2563EB&label=Release)](https://github.com/devhemanthac-commits/opticrowd/releases/latest)
+[![Release v1.1.0](https://img.shields.io/github/v/release/devhemanthac-commits/opticrowd?style=for-the-badge&color=2563EB&label=Release)](https://github.com/devhemanthac-commits/opticrowd/releases/latest)
+[![Team ACE](https://img.shields.io/badge/Team_ACE-EVNFTB-7C3AED?style=for-the-badge)](#%EF%B8%8F-built-by-team-ace-evnftb)
 [![AWS Serverless](https://img.shields.io/badge/AWS-Cognito%20%7C%20Lambda%20%7C%20DynamoDB-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)](https://github.com/devhemanthac-commits/opticrowd/tree/organiser/backend-handoff)
-[![Kotlin + React](https://img.shields.io/badge/Android%20%2B%20Web-Kotlin%20Compose%20%7C%20React%2019-10B981?style=for-the-badge)](https://github.com/devhemanthac-commits/opticrowd/tree/user)
 
 <br />
 
@@ -21,99 +23,92 @@
 
 <br /><br />
 
-[**User Branch (`user`)**](https://github.com/devhemanthac-commits/opticrowd/tree/user) &nbsp;·&nbsp;
-[**Organiser Branch (`organiser`)**](https://github.com/devhemanthac-commits/opticrowd/tree/organiser) &nbsp;·&nbsp;
-[**All Releases**](https://github.com/devhemanthac-commits/opticrowd/releases) &nbsp;·&nbsp;
-[**Architecture Docs**](./docs/OPTICROWD_MAIN.md) &nbsp;·&nbsp;
-[**Contributing**](./CONTRIBUTING.md)
+[**📱 Attendee Code (`user`)**](https://github.com/devhemanthac-commits/opticrowd/tree/user) &nbsp;·&nbsp;
+[**🎛️ Organiser & Cloud (`organiser`)**](https://github.com/devhemanthac-commits/opticrowd/tree/organiser) &nbsp;·&nbsp;
+[**⬇️ Latest Releases**](https://github.com/devhemanthac-commits/opticrowd/releases/latest) &nbsp;·&nbsp;
+[**📘 Technical Docs**](./docs/OPTICROWD_MAIN.md) &nbsp;·&nbsp;
+[**🤝 Contributing**](./CONTRIBUTING.md)
 
 </div>
 
 ---
 
-## 💡 What Is OptiCrowd & Our Idea
+## 💡 The Idea & Product Overview
 
-Stadiums, concerts, and festivals spend **$100,000+** per event on single-use RF/IR LED wristbands that generate massive battery and plastic e-waste. Attempts to replace them with smartphones usually fail:
+Concerts, stadium openers, sports halftime shows, and large festivals spend **$100,000+ per event** on single-use RF/IR LED wristbands that drive heavy plastic and battery waste. Conventional smartphone light apps break down in real venues because GPS fails indoors and drifts **5–10 meters** outdoors, while streaming live video frames saturates cellular and Wi-Fi capacity.
 
-- **GPS fails indoors** and drifts **5–10 meters** outdoors — far too coarse to render crisp spatial waves or crowd animations.
-- **Per-frame video streaming saturates venue Wi-Fi/cellular** the moment hundreds of devices connect simultaneously.
+**OptiCrowd** transforms every smartphone screen in a crowd into a calibrated spatial pixel — with zero external hardware:
 
-**OptiCrowd solves both cleanly with zero custom hardware:**
-
-1. **Compact Show Manifests (< 2 KB) + Deterministic Rendering:** Instead of streaming pixels over the network, phones receive one tiny timeline manifest (`effect`, `palette`, `startAtMs`, `authorityEpoch`, `durationMs`) and compute exact colors locally at 60 fps as a pure function of calibrated `(u, v)` stage position and synchronized server time.
-2. **Optical ArUco Spatial Registration:** Joined attendee devices render a unique high-contrast `DICT_4X4_50` marker. An organizer's phone (or web camera scanner) sweeps the crowd once, maps devices onto normalized `(u, v) ∈ [0, 1]²` space via 4-anchor homography, and locks an immutable `mapVersion`.
-3. **Live IMU Step Tracking & Real-Time Organizer Mini-Map:** As attendees physically walk across a venue, on-device step/IMU detection updates their `(u, v)` coordinate and local zone color smoothly while streaming lightweight `/pose` telemetry so the organizer's live stage mini-map reflects every moving dot in real time.
-4. **Millisecond Clock Sync & Fail-Closed Safety:** Asymmetric RTT outlier rejection calibrates clock offset accurately; monotonic `authorityEpoch` guarantees `STOP` always wins; **Exit Show** immediately drops the display to neutral standby (`#09132B`); and all effects cap transitions strictly at **≤ 2.5 Hz** (zero strobes).
-5. **Production Real Accounts & Multi-Tenant Cloud:** Amazon Cognito powers real email sign-up, 6-digit email verification, sign-in, and password reset across separate **`AttendeeClient`** (`participant` group) and **`MobileClient`** (`organizer` group) boundaries on AWS (`ap-southeast-2`), plus zero-cloud **Local Wi-Fi TLS mode** when cell networks are unavailable.
+- **Ultra-Compact Deterministic Manifests (`< 2 KB`):** Show cues dispatch compact timeline manifests once (`effect`, `palette`, `startAtMs`, `authorityEpoch`, `durationMs`). Every connected phone evaluates its exact 60 fps RGB color locally from synchronized time and spatial position.
+- **Optical `DICT_4X4_50` Spatial Mapping:** Connected attendee displays render unique high-contrast ArUco markers. An organizer camera scanner sweeps the venue once, computes 4-anchor projective homography into normalized `[0..1]²` stage space, and locks a versioned `mapVersion`.
+- **Live Movement Tracking & Real-Time Stage Mini-Map:** As attendees walk across the floor, on-device inertial sensors stream lightweight `/pose` coordinate updates (`u, v`), updating both their screen color zone and the organizer's live color-synced stage mini-map simultaneously.
+- **Production Identity & Role Separation:** Real email-verified **Amazon Cognito** accounts cleanly separate **Attendees** (`AttendeeClient` → `participant` group with `/me` saved events & profile sync) from **Organizers** (`MobileClient` → `organizer` group with multi-tenant `ownerSub` event management and show authority).
+- **Cloud-Native or Zero-Cloud Local Venue Mode:** Connects out of the box to AWS (`API Gateway` + `Lambda` + `DynamoDB` + `Cognito` in `ap-southeast-2`), or runs completely offline over trusted local Wi-Fi TLS via QR pairing.
 
 ---
 
 ## 📦 One-Click App Downloads (GitHub Releases)
 
-Every release ships signed APKs ready for one-click direct download — no build tools required to test:
+Install signed release APKs on Android with a single click:
 
-| App | Package ID | Who It Is For | Direct 1-Click Download |
+| Application | Package ID | Capabilities | Direct Download |
 |---|---|---|---|
-| **OptiCrowd (User App)** | `com.opticrowd.mobile` | Concert / fest attendees — real Cognito sign-up/login, saved events, QR/code join, ArUco marker, live step tracking, 60fps light show | [⬇️ **Download OptiCrowd-User-release.apk**](https://github.com/devhemanthac-commits/opticrowd/releases/latest/download/OptiCrowd-User-release.apk) |
-| **OptiCrowd Organizer** | `com.opticrowd.organizer` | Event hosts & stage operators — Cognito organizer login, create/load AWS events, live moving mini-map, touch/tap manual position adjustments, built-in CameraX ArUco scanner, Prepare / Start / Stop show controls | [⬇️ **Download OptiCrowd-Organizer-release.apk**](https://github.com/devhemanthac-commits/opticrowd/releases/latest/download/OptiCrowd-Organizer-release.apk) |
+| **OptiCrowd (User App)** | `com.opticrowd.mobile` | Real Cognito account registration & sign-in, email verification, `/me` saved events, QR & join-code entry, ArUco display beacon, live step tracking, 60 fps synchronized show playback | [⬇️ **Download OptiCrowd-User-release.apk**](https://github.com/devhemanthac-commits/opticrowd/releases/latest/download/OptiCrowd-User-release.apk) |
+| **OptiCrowd Organizer** | `com.opticrowd.organizer` | Cognito organizer account login, AWS event creation & management, live interactive stage mini-map with moving attendee nodes, tap-to-reposition controls, built-in CameraX ArUco scanner, Prepare / Start / Stop show orchestration | [⬇️ **Download OptiCrowd-Organizer-release.apk**](https://github.com/devhemanthac-commits/opticrowd/releases/latest/download/OptiCrowd-Organizer-release.apk) |
 
-> Browse checksums and changelog on the [**GitHub Releases page**](https://github.com/devhemanthac-commits/opticrowd/releases/latest). *(If you previously installed an older APK built with another certificate, uninstall the older build first before installing the new release.)*
+> Full release assets and SHA-256 checksums are available on the [**Releases Page**](https://github.com/devhemanthac-commits/opticrowd/releases/latest).
 
 ---
 
-## 🌿 Repository Branches — Where Every Codebase Lives
+## 🌿 Repository Branches & Architecture
 
-This repository is cleanly split into **3 purpose-built branches** so contributors and builders can check out exactly what they need:
+OptiCrowd separates **product documentation**, **attendee software**, and **organizer/cloud software** cleanly across three dedicated branches:
 
-| Branch | Purpose | Contents & Key Systems | Open Branch |
+| Branch | Purpose | Key Codebases | Explore |
 |---|---|---|---|
-| **`main`** *(this branch)* | **Project Hub, Architecture & Releases** | Project overview, problem/solution spec, full documentation (`docs/`), community health files, GitHub Releases download hub, automated Contributors workflow | [📂 Browse `main`](https://github.com/devhemanthac-commits/opticrowd/tree/main) |
-| **`user`** | **Attendee / User Applications** | **`design/`** (React 19 + Vite Attendee Web App with real Cognito auth, `/me` profile sync & live light canvas), **`OptiCrowdMobile/`** (Android Kotlin/Compose `attendee` flavor), **`Core/`** (shared deterministic renderer, NTP sync, spatial math, Cognito client) | [📱 Go to `user` branch →](https://github.com/devhemanthac-commits/opticrowd/tree/user) |
-| **`organiser`** | **Organizer Console, Scanner & Backend** | **`controller-web/`** (React 19 Organizer Console + live moving mini-map), **`camera-web/`** (WebWorker ArUco scanner), **`OptiCrowdMobile/`** (Android `organizer` & `scanner` flavors + CameraX ArUco), **`backend-handoff/`** (AWS SAM/CloudFormation + TypeScript Lambdas + DynamoDB + Cognito triggers), **`sync-server/`** (Local Wi-Fi TLS reference server), **`Core/`** | [🎛️ Go to `organiser` branch →](https://github.com/devhemanthac-commits/opticrowd/tree/organiser) |
-
-### Clone a Specific Branch
+| **`main`** *(this branch)* | **Product Hub & Architecture Docs** | Executive overview, 1-click APK release links, system architecture specs (`docs/`), community guidelines, automated Contributors workflow | [`main`](https://github.com/devhemanthac-commits/opticrowd/tree/main) |
+| **`user`** | **Attendee Platforms** | `design/` (React 19 + Vite Attendee Web App), `OptiCrowdMobile/` (`attendee` Kotlin/Compose flavor), `Core/` (renderer, NTP sync, spatial tracking, Cognito client) | [Browse `user` →](https://github.com/devhemanthac-commits/opticrowd/tree/user) |
+| **`organiser`** | **Organizer, Scanner & Cloud Backend** | `controller-web/` (React 19 Organizer Console), `camera-web/` (WebWorker ArUco scanner), `OptiCrowdMobile/` (`organizer` & `scanner` flavors), `backend-handoff/` (AWS SAM/CloudFormation + Lambdas + DynamoDB), `sync-server/` (Local Wi-Fi TLS server), `Core/` | [Browse `organiser` →](https://github.com/devhemanthac-commits/opticrowd/tree/organiser) |
 
 ```bash
-# Work on Attendee Web + Android User App
+# Check out Attendee apps (Web + Android User App + Core)
 git clone -b user https://github.com/devhemanthac-commits/opticrowd.git opticrowd-user
 
-# Work on Organizer Console, Android Organizer App, Camera Scanner & AWS Backend
+# Check out Organizer apps, Scanner, AWS Backend & Local Venue Server
 git clone -b organiser https://github.com/devhemanthac-commits/opticrowd.git opticrowd-organiser
 ```
 
----
-
-## 🏗️ System Architecture
+### System Flow
 
 ```mermaid
 flowchart LR
-    subgraph Auth ["Amazon Cognito (ap-southeast-2)"]
-        AC["AttendeeClient\n(participant group)"]
-        OC["MobileClient\n(organizer group)"]
+    subgraph Identity ["Amazon Cognito"]
+        AC["AttendeeClient\n(participant)"]
+        OC["MobileClient\n(organizer)"]
     end
 
-    subgraph Attendee ["User Branch · user"]
-        UA["Android User App\n(com.opticrowd.mobile)"]
-        UW["Attendee Web App\n(design/)"]
+    subgraph Attendee ["user branch"]
+        UA["OptiCrowd Android\n(com.opticrowd.mobile)"]
+        UW["Attendee Web\n(design/)"]
     end
 
-    subgraph Organiser ["Organiser Branch · organiser"]
-        OA["Android Organizer App\n(com.opticrowd.organizer)"]
+    subgraph Organiser ["organiser branch"]
+        OA["OptiCrowd Organizer Android\n(com.opticrowd.organizer)"]
         OW["Organizer Web Console\n(controller-web/)"]
         CAM["Optical ArUco Scanner\n(CameraX & camera-web/)"]
-        API["AWS HTTP API Gateway + Lambdas\n(backend-handoff/)"]
+        API["AWS HTTP API + Lambdas\n(backend-handoff/)"]
         DDB[("DynamoDB Single Table\n+ S3 Assets")]
-        LAN["Local Wi-Fi Sync Server\n(sync-server/ Offline Mode)"]
+        LAN["Local Venue TLS Host\n(sync-server/)"]
     end
 
     UA & UW <--> AC
     OA & OW <--> OC
-    UA & UW -- "Join / Sync / Pose (u,v)" --> API
-    OA & OW -- "Events / Map Approve / Prepare / Commit / Stop" --> API
-    CAM -- "ArUco Detections (4-Anchor Homography)" --> API
+    UA & UW -- "Join / Sync / Pose (u, v)" --> API
+    OA & OW -- "Events / Map Approve / Prepare / Start / Stop" --> API
+    CAM -- "DICT_4X4_50 Detections & Homography" --> API
     API <--> DDB
-    UA -. "Venue QR (Zero-Cloud TLS)" .-> LAN
-    OW -. "Local Venue Show" .-> LAN
+    UA -. "Venue QR (Zero-Cloud)" .-> LAN
+    OW -. "Local Venue Mode" .-> LAN
 ```
 
 ---
@@ -122,28 +117,41 @@ flowchart LR
 
 ```text
 opticrowd/ (main)
-├── README.md                              # Project vision, branch navigator, 1-click APK downloads & contributor wall
-├── CONTRIBUTING.md                        # Branch rules, verification checks & contributor guide
-├── SECURITY.md                            # Privacy guarantees, Cognito isolation & responsible disclosure
+├── README.md                              # Product showcase, 1-click APK downloads & branch guide
+├── CONTRIBUTING.md                        # Branch guide, verification commands & PR checklist
+├── SECURITY.md                            # Privacy guarantees & Cognito isolation model
 ├── LICENSE                                # MIT License
-├── docs/                                  # Complete engineering, hardware & protocol documentation
-│   ├── 01-problem-statement.md            # Cost & accuracy motivation vs wristbands and GPS
-│   ├── 02-mobile-ui-analysis.md           # Attendee mobile UX & accessibility requirements
-│   ├── 03-main-controller-handoff.md      # Organizer console & Core show engine specification
-│   ├── 04-camera-to-db-spec.md            # Optical ArUco registration & DynamoDB observation schema
-│   ├── 05-positioning-accuracy-stack.md   # Multi-layer positioning accuracy stack (Optical + IMU + ARCore)
+├── docs/
+│   ├── OPTICROWD_MAIN.md                  # Master system architecture & design tokens
+│   ├── 01-problem-statement.md            # Problem space & product differentiation
+│   ├── 02-mobile-ui-analysis.md           # Attendee mobile UX & accessibility specification
+│   ├── 03-main-controller-handoff.md      # Organizer console, sync protocol & rendering engine spec
+│   ├── 04-camera-to-db-spec.md            # Optical ArUco pipeline & DynamoDB schema
+│   ├── 05-positioning-accuracy-stack.md   # Multi-layer positioning stack (Optical + IMU + ARCore)
 │   ├── 06-sensor-errors-and-data-research.md
 │   ├── 07-mass-crowd-transport-and-failure-analysis.md
-│   ├── AWS_BACKEND_HANDOFF.md             # AWS CloudFormation, Lambda, Cognito & DynamoDB blueprint
-│   ├── OPTICROWD_MAIN.md                  # End-to-end architecture reference
-│   └── SHOW-QUICKSTART.md                 # Step-by-step live show & local Wi-Fi runbook
+│   ├── AWS_BACKEND_HANDOFF.md             # AWS API Gateway, Lambda, Cognito & DynamoDB blueprint
+│   └── SHOW-QUICKSTART.md                 # End-to-end live show & local Wi-Fi guide
 └── .github/
-    ├── workflows/update-contributors.yml  # Auto-updates 1x1 circular avatars on merged PRs across all branches
-    ├── scripts/update_contributors.py     # Multi-branch contributor collector & circular avatar renderer
-    ├── contributors/                      # Anti-aliased 1:1 circular PNG profile avatars
-    ├── ISSUE_TEMPLATE/                    # Bug report & feature request templates
-    └── PULL_REQUEST_TEMPLATE.md           # PR verification & safety checklist
+    ├── workflows/update-contributors.yml  # Auto-updates 1x1 circular avatars on merged PRs
+    ├── scripts/update_contributors.py     # Multi-branch contributor avatar processor
+    ├── contributors/                      # Anti-aliased 1:1 circular PNG contributor badges
+    ├── ISSUE_TEMPLATE/
+    └── PULL_REQUEST_TEMPLATE.md
 ```
+
+---
+
+## 🛡️ Built by Team ACE (`EVNFTB`)
+
+**Team Name:** **Team ACE** &nbsp;|&nbsp; **Team Code:** **`EVNFTB`**
+
+| Member | Handle | Role |
+|---|---|---|
+| **Hemanth Kumar M** | `@jain_billu` · [`@devhemanthac-commits`](https://github.com/devhemanthac-commits) | **Team Leader** |
+| **Moksh R Jain** | `@thebigguy` | Core Engineering |
+| **Prajwal Varma** | `@prajwalvarma` | Core Engineering |
+| **Mir Baquri** | `@mirtaheralibaquri` | Core Engineering |
 
 ---
 
@@ -161,7 +169,7 @@ opticrowd/ (main)
 
 ## 🤝 Contributors
 
-Contributors who merge Pull Requests into **`main`**, **`organiser`**, or **`user`** automatically appear below with their clickable **1×1 circular GitHub avatar**:
+Everyone who merges a Pull Request into **`main`**, **`organiser`**, or **`user`** is automatically added below with a clickable **1×1 circular GitHub avatar**:
 
 <!-- CONTRIBUTORS:START -->
 <p align="left">
@@ -172,5 +180,5 @@ Contributors who merge Pull Requests into **`main`**, **`organiser`**, or **`use
 ---
 
 <div align="center">
-Built with precision by <strong>Hemanth Kumar M (<a href="https://github.com/devhemanthac-commits">@devhemanthac-commits</a>)</strong> · Released under the <a href="./LICENSE">MIT License</a>.
+Engineered by <strong>Team ACE (<code>EVNFTB</code>)</strong> · Released under the <a href="./LICENSE">MIT License</a>.
 </div>

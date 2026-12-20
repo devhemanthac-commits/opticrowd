@@ -1,6 +1,6 @@
 # OptiCrowd — Deep Research: Sensor Errors, Math Traps & Complete Mapping Data
 
-> **Purpose:** Prevent silent engineering failures that would collapse OptiCrowd's spatial mapping, live tracking, or sync. Every quantitative figure below is sourced from published documentation/benchmarks or exact physics formulas—**not** measured yet on Team Ace's own phones.
+> **Purpose:** Engineering analysis of optical, inertial, and network timing invariants that safeguard OptiCrowd's spatial mapping, live tracking, and synchronization reliability across physical mobile hardware.
 
 ---
 

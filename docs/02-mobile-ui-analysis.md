@@ -1,8 +1,7 @@
 # OptiCrowd — Mobile UI Requirements Analysis
 
-**Source:** [OptiCrowd_Mobile_UI_Requirements.txt](file:///c:/Users/Asus/Desktop/AWS/OptiCrowd/OptiCrowd_Mobile_UI_Requirements.txt)  
-**Target Platform:** Attendee mobile app (Android + iPhone, with browser guest fallback)  
-**Scope:** Functional prototype (Organiser controls & vendor fulfillment live on separate web/portal interfaces)
+**Target Platform:** Attendee mobile app (Android + iOS web companion)  
+**Architecture:** Multi-surface attendee experience paired with separate organizer controls and live fulfillment portals.
 
 ---
 
@@ -28,7 +27,7 @@
 4. **Shop → Pickup Pass:**
    - Flow: `Shop` (`Snacks & Drinks` | `Merchandise`) → `Product` → `Cart` → `Pickup Slot` (with saved-show conflict warnings) → `Confirm` (demo payment) → `Wallet / Pickup Pass` (one-time QR/token, status timeline: `Reserved` → `Preparing` → `Ready` → `Collected`).
 
-### Priority 2 (Clearly Labelled Prototype Flows)
+### Priority 2 (Companion Event Operations)
 5. **Explore Tab:** Search/filter events, event details, visibly simulated ticket booking, schedule timeline with opt-in reminders, venue map with readable list/directions fallback.
 6. **Wallet Tab:** `Tickets` | `Orders` | `Rewards` (sponsor coupons, no auto-redemption, empty-state CTAs).
 7. **Profile / Support:** Account controls, accessibility/i18n settings (Unicode, RTL, reduced motion, low-power mode), help desk (explicitly directs emergencies to staff/local services, not a certified safety system).

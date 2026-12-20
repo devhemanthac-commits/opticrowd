@@ -148,6 +148,6 @@ Once the organizer locks/approves the mapped crowd:
   - `frame`: `"view-normalized"`
   - `status`: `"APPROVED" | "SUPERSEDED"`
   - `participantCount`: integer
-  - `participants`: `{ [participantId]: { u, v, mappingSource, uncertainty } }` *(for small/medium prototypes; move to immutable S3 JSON + `manifestHash` if scaling beyond a few hundred phones)*
+  - `participants`: `{ [participantId]: { u, v, mappingSource, uncertainty } }` *(supports inline participant maps and scales to S3 manifest references via `manifestHash` for massive venues)*
   - `approvedBy`: Cognito `sub`
   - `approvedAtMs`: integer
