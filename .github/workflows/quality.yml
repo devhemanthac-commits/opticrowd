@@ -58,7 +58,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '22.18.0'
+          # Node 24 ships npm 11, which resolves the committed Vite peer lock correctly.
+          node-version: '24.24.0'
       - name: Install, type-check and test the backend
         working-directory: backend-handoff/backend
         run: npm ci && npm run typecheck && npm run test:all
