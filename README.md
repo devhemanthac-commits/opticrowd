@@ -1,8 +1,14 @@
 <div align="center">
 
-# 🎛️ OptiCrowd — Organiser Suite, Optical Scanner & Cloud Backend (`organiser` branch)
+<img src="./.github/assets/opticrowd-banner.svg" alt="OptiCrowd show control banner: Map the crowd. Cue the show." width="960" />
 
-**Show control, live crowd spatial telemetry, optical `DICT_4X4_50` registration, and AWS serverless infrastructure — engineered by Team ACE (`EVNFTB`).**
+# 🎛️ OptiCrowd · Organiser
+
+Map the crowd with the optical scanner, cue the show from the controller, and run it with either the AWS backend or a local venue server.
+
+[Controller](./controller-web/) · [Optical scanner](./camera-web/) · [AWS backend](./backend-handoff/) · [Local venue server](./sync-server/)
+
+[![PR checks](https://github.com/devhemanthac-commits/opticrowd/actions/workflows/quality.yml/badge.svg?branch=organiser&event=push)](https://github.com/devhemanthac-commits/opticrowd/actions/workflows/quality.yml?query=branch%3Aorganiser)
 
 [![Team ACE](https://img.shields.io/badge/Team_ACE-EVNFTB-7C3AED?style=for-the-badge)](#%EF%B8%8F-team-ace-evnftb)
 [![AWS Serverless](https://img.shields.io/badge/AWS-Cognito%20%7C%20Lambda%20%7C%20DynamoDB-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)](./backend-handoff/README.md)
@@ -136,6 +142,11 @@ cd backend-handoff/backend
 ```
 
 ---
+
+## 🔍 Pull request checks
+
+Target the branch you changed. GitHub Actions runs branch-specific checks on the proposed merge, including PRs from forks. GitHub may ask a maintainer to approve the first workflow run from a new contributor. The upstream [CodeRabbit app](https://github.com/apps/coderabbitai) is configured to review ready PRs and follow-up commits when the repository is eligible. If CodeRabbit skips an automatic review, follow the bot’s **Trigger review** prompt or use the [manual review command](https://docs.coderabbit.ai/guides/commands#manually-request-code-reviews). Its feedback is advisory. A maintainer still decides when to merge.
+
 
 ## 🛡️ Team ACE (`EVNFTB`)
 
