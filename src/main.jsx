@@ -60,6 +60,7 @@ function App(){
           <p className="lede">Turn the screens your audience already carries into a coordinated light show. No dedicated LED wristbands.</p>
           <div className="hero-actions"><a className="button primary" href={demo}><span aria-hidden="true">▶</span> Watch the demo</a><a className="button secondary" href="#downloads">Get the Android apps <span aria-hidden="true">↓</span></a></div>
           <p className="footnote">Built by Team ACE · MIT licensed</p>
+          <a href="https://www.producthunt.com/products/opticrowd?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-opticrowd" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",maxWidth:"100%",marginTop:"16px"}}><img alt="OptiCrowd - Turn every smartphone into a synchronized crowd pixel. | Product Hunt" width="250" height="54" style={{display:"block",maxWidth:"100%",height:"auto"}} src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1373804&amp;theme=light&amp;t=1797819901998"/></a>
         </div>
         <Stage/>
       </section>
