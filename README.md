@@ -186,5 +186,8 @@ opticrowd/ (main)
 ---
 
 <div align="center">
+    <br />
+  Core contributors: <a href="https://github.com/devhemanthac-commits">@devhemanthac-commits</a> · <a href="https://github.com/prajwalvarma14">@prajwalvarma14</a>
+
 Engineered by <strong>Team ACE (<code>EVNFTB</code>)</strong> · Released under the <a href="./LICENSE">MIT License</a>.
 </div>
