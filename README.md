@@ -180,6 +180,7 @@ opticrowd/ (main)
 <!-- CONTRIBUTORS:START -->
 <p align="left">
   <a href="https://github.com/devhemanthac-commits" title="@devhemanthac-commits"><img src=".github/contributors/devhemanthac-commits.png" width="56" height="56" alt="@devhemanthac-commits" /></a>
+  <a href="https://github.com/prajwalvarma14" title="@prajwalvarma14"><img src=".github/contributors/prajwalvarma14.png" width="56" height="56" alt="@prajwalvarma14" /></a>
 </p>
 <!-- CONTRIBUTORS:END -->
 
