@@ -159,12 +159,12 @@ opticrowd/ (main)
 
 ## ⭐ Star History
 
-<a href="https://star-history.com/#devhemanthac-commits/opticrowd&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=devhemanthac-commits/opticrowd&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=devhemanthac-commits/opticrowd&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=devhemanthac-commits/opticrowd&type=Date" />
-  </picture>
+<a href="https://www.star-history.com/?type=date&repos=devhemanthac-commits%2Fopticrowd">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=devhemanthac-commits/opticrowd&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=devhemanthac-commits/opticrowd&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=devhemanthac-commits/opticrowd&type=date&legend=top-left" />
+ </picture>
 </a>
 
 ---
