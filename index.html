@@ -11,8 +11,28 @@
   <meta property="og:url" content="https://devhemanthac-commits.github.io/opticrowd/">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <title>OptiCrowd · Every phone. One crowd.</title>
+  <style>
+    .ph-launch{background:#151014;border-bottom:1px solid #3b2521;color:#fff1e9;font-family:Inter,system-ui,sans-serif}
+    .ph-launch .ph-link{box-sizing:border-box;width:min(1180px,calc(100% - 72px));margin-inline:auto;padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:18px;color:inherit;text-decoration:none}
+    .ph-launch .ph-link:focus-visible{outline:2px solid #ffab88;outline-offset:4px;border-radius:3px}
+    .ph-copy{display:flex;align-items:center;gap:12px}
+    .ph-signal{width:11px;height:11px;flex:none;background:#ff9b73;border-radius:3px;box-shadow:0 0 18px #ff805d85;transform:rotate(45deg)}
+    .ph-copy-text{display:grid;gap:3px;line-height:1.28}
+    .ph-kicker{color:#ffad8c;font:700 10px ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase}
+    .ph-label{font-size:14px;font-weight:700}
+    .ph-launch img{width:200px;max-width:100%;height:auto;display:block;border-radius:6px;flex:none}
+    .ph-launch .ph-link:hover .ph-label{text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:650px){.ph-launch .ph-link{width:calc(100% - 32px);gap:10px}.ph-copy{gap:8px}.ph-label{font-size:13px}.ph-launch img{width:132px}}
+    @media(max-width:350px){.ph-launch .ph-link{width:calc(100% - 24px)}.ph-launch img{width:108px}}
+  </style>
 </head>
 <body>
+  <aside class="ph-launch" aria-label="Product Hunt launch">
+    <a class="ph-link" href="https://www.producthunt.com/products/opticrowd?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-opticrowd" target="_blank" rel="noopener noreferrer" aria-label="View OptiCrowd on Product Hunt (opens in a new tab)">
+      <span class="ph-copy"><span class="ph-signal" aria-hidden="true"></span><span class="ph-copy-text"><span class="ph-kicker">Launch spotlight</span><span class="ph-label">OptiCrowd on Product Hunt <span aria-hidden="true">↗</span></span></span></span>
+      <img alt="OptiCrowd - Turn every smartphone into a synchronized crowd pixel. | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1373804&amp;theme=light&amp;t=1797819901998">
+    </a>
+  </aside>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
