@@ -13,6 +13,10 @@ Turn thousands of audience smartphones into one unified, high-precision spatial 
 
 <br />
 
+<a href="https://www.producthunt.com/products/opticrowd?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-opticrowd" target="_blank" rel="noopener noreferrer"><img alt="OptiCrowd - Turn every smartphone into a synchronized crowd pixel. | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1373804&amp;theme=light&amp;t=1797819901998"></a>
+
+<br />
+
 <a href="https://github.com/devhemanthac-commits/opticrowd/releases/latest/download/OptiCrowd-User-release.apk">
   <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_User_APK-Android_Attendee-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Download User APK" />
 </a>
