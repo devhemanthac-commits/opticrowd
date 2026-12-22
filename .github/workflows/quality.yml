@@ -1,0 +1,54 @@
+name: OptiCrowd PR checks
+
+# Validate fork PR merge commits without privileged credentials or release jobs.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Docs and repository hygiene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check changed whitespace and required docs
+        run: |
+          if git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
+            git diff --check HEAD^1 HEAD
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          expected = [
+              "README.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE",
+              "docs/OPTICROWD_MAIN.md", "docs/SHOW-QUICKSTART.md",
+              ".coderabbit.yaml", ".github/assets/opticrowd-banner.svg",
+          ]
+          missing = [name for name in expected if not Path(name).is_file()]
+          if missing:
+              raise SystemExit("Missing required files: " + ", ".join(missing))
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          for marker in ("<!-- CONTRIBUTORS:START -->", "<!-- CONTRIBUTORS:END -->"):
+              if readme.count(marker) != 1:
+                  raise SystemExit(f"Expected one contributor marker: {marker}")
+          if readme.index("<!-- CONTRIBUTORS:START -->") >= readme.index("<!-- CONTRIBUTORS:END -->"):
+              raise SystemExit("Contributor markers are out of order")
+          ET.parse(".github/assets/opticrowd-banner.svg")
+          PY

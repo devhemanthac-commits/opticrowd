@@ -1,10 +1,14 @@
 <div align="center">
 
+<img src="./.github/assets/opticrowd-banner.svg" alt="OptiCrowd product hub banner: Every phone. One crowd." width="960" />
+
 # ✨ OptiCrowd
 
-### Synchronized Spatial Crowd Lighting Platform
+OptiCrowd turns audience phone screens into pixels for a coordinated light show. Organisers set the cue; attendee devices render their colours locally.
 
-Turn thousands of audience smartphones into one unified, high-precision spatial canvas — powered by optical ArUco mapping, real-time inertial step tracking, deterministic 60 fps shaders, and AWS serverless infrastructure.
+[**Project website**](https://devhemanthac-commits.github.io/opticrowd/) · [Watch the Team ACE demo](https://youtu.be/4yxk3jGGZOI?si=kNQrZxbj7gtnau8p) · [Architecture](./docs/OPTICROWD_MAIN.md) · [Show quickstart](./docs/SHOW-QUICKSTART.md)
+
+[![PR checks](https://github.com/devhemanthac-commits/opticrowd/actions/workflows/quality.yml/badge.svg?branch=main&event=push)](https://github.com/devhemanthac-commits/opticrowd/actions/workflows/quality.yml?query=branch%3Amain)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=for-the-badge)](./LICENSE)
 [![Release v1.1.0](https://img.shields.io/github/v/release/devhemanthac-commits/opticrowd?style=for-the-badge&color=2563EB&label=Release)](https://github.com/devhemanthac-commits/opticrowd/releases/latest)
@@ -37,13 +41,14 @@ Turn thousands of audience smartphones into one unified, high-precision spatial 
 </div>
 
 ---
-Youtube video: https://youtu.be/4yxk3jGGZOI?si=kNQrZxbj7gtnau8p
+
+> **Try a small show.** Grab the attendee and organiser Android apps from [Releases](https://github.com/devhemanthac-commits/opticrowd/releases/latest), then follow the [show quickstart](./docs/SHOW-QUICKSTART.md). Tested it on your devices? [Share what happened](https://github.com/devhemanthac-commits/opticrowd/issues), especially if the screens drifted out of sync. Star the repo if you want to follow the next build.
 
 ## 💡 The Idea & Product Overview
 
-Concerts, stadium openers, sports halftime shows, and large festivals spend **$100,000+ per event** on single-use RF/IR LED wristbands that drive heavy plastic and battery waste. Conventional smartphone light apps break down in real venues because GPS fails indoors and drifts **5–10 meters** outdoors, while streaming live video frames saturates cellular and Wi-Fi capacity.
+Most people at a concert already carry a screen. OptiCrowd explores how those screens can play a coordinated light show without handing out dedicated LED wristbands. The project includes Android apps, a browser-based controller and scanner, and a local venue mode.
 
-**OptiCrowd** transforms every smartphone screen in a crowd into a calibrated spatial pixel — with zero external hardware:
+The [Team ACE demo](https://youtu.be/4yxk3jGGZOI?si=kNQrZxbj7gtnau8p) shows the organiser and attendee flow, a real phone changing colour, and simulated crowd patterns. The simulation is not a measurement of stadium-scale performance.
 
 - **Ultra-Compact Deterministic Manifests (`< 2 KB`):** Show cues dispatch compact timeline manifests once (`effect`, `palette`, `startAtMs`, `authorityEpoch`, `durationMs`). Every connected phone evaluates its exact 60 fps RGB color locally from synchronized time and spatial position.
 - **Optical `DICT_4X4_50` Spatial Mapping:** Connected attendee displays render unique high-contrast ArUco markers. An organizer camera scanner sweeps the venue once, computes 4-anchor projective homography into normalized `[0..1]²` stage space, and locks a versioned `mapVersion`.
@@ -147,6 +152,11 @@ opticrowd/ (main)
 ```
 
 ---
+
+## 🔍 Pull request checks
+
+Target the branch you changed. GitHub Actions runs branch-specific checks on the proposed merge, including PRs from forks. GitHub may ask a maintainer to approve the first workflow run from a new contributor. The upstream [CodeRabbit app](https://github.com/apps/coderabbitai) is configured to review ready PRs and follow-up commits when the repository is eligible. If CodeRabbit skips an automatic review, follow the bot’s **Trigger review** prompt or use the [manual review command](https://docs.coderabbit.ai/guides/commands#manually-request-code-reviews). Its feedback is advisory. A maintainer still decides when to merge.
+
 
 ## 🛡️ Built by Team ACE (`EVNFTB`)
 
